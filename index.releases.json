@@ -1,0 +1,55 @@
+[
+  {
+    "version": "0.3.16",
+    "title": "Eruption, Vortex and game updates",
+    "notes": [
+      "Eruption blasts a pillar of magma straight up, deals 14 damage and launches opponents much higher. Aim above them for a Cinder Lance follow-up.",
+      "Vortex pulls harder. Dash out early or the funnel will spin you upward and fling you out of the top.",
+      "Hold Down to crouch. Double-tap Down to drop through a thin platform, or use Down + Dash for a faster dive.",
+      "Basic shots cause half the usual hitstun. They fade over their last 100 pixels and disappear at 900 pixels.",
+      "A short jump passes into a thin platform and falls back through. Dashes that end inside a ledge let gravity take over. Running on top still works as usual.",
+      "Ground spells gather glowing particles as the warning counts down.",
+      "Skyreach’s upper left ledge moved left so you can slip through the gap beside the central platform.",
+      "Wizards in the multiplayer lobby face the same way, even when seats change.",
+      "When a new version is ready, you’ll see the changes after your match. Restart to update or choose Later to keep playing.",
+      "Open What’s New from the main menu to read earlier releases.",
+      "The glove points diagonally, with the fingertip on target at every size. The browser can capture the mouse during play to keep Shift + right-click in the game. Press Esc to release it. If capture is blocked, try E to dash or V to kick."
+    ]
+  },
+  {
+    "version": "0.3.15",
+    "title": "Eruption and custom controls",
+    "notes": [
+      "Turn to page two of Fire to equip Eruption. Launch a rival straight up, then follow with Cinder Lance. Pyre’s burn now lasts one second after the last hit.",
+      "Breaker gets bigger and hits harder as it travels. Breaker and Cinder Lance pierce thin platforms.",
+      "Vortex pulls harder before launching its target. Starfall comes in from a random side and angle.",
+      "Breaking a shield stuns its owner for 0.3 seconds. Hold Down + Dash to fall through thin platforms. Only main ledges allow grabs.",
+      "Remap keys and mouse buttons in Settings. Resize the pointing glove or switch to fullscreen."
+    ]
+  },
+  {
+    "version": "0.3.14",
+    "title": "Pyre",
+    "notes": [
+      "Pyre now sets opponents on fire. Further hits refresh the burn. A raised shield blocks ignition and absorbs burn damage."
+    ]
+  },
+  {
+    "version": "0.3.13",
+    "title": "Trap warnings and shield breaks",
+    "notes": [
+      "Dash out before the bright tips of a ground warning meet. Lodestone gives you more time to escape.",
+      "Shields absorb damage equal to the attack and can trigger traps. A kick breaks the shield but leaves its remaining charge intact.",
+      "Dashing through a thin platform carries you through smoothly. Dressing room changes and spell sounds play more smoothly, too."
+    ]
+  },
+  {
+    "version": "0.3.12",
+    "title": "Arena selection and hit reactions",
+    "notes": [
+      "Hosts can pick the arena in Match Rules. Stars over your hat show how long you’re stunned.",
+      "Ground spells hit when your wizard touches the target circle at impact. Air attacks take a little longer to recharge.",
+      "Use Mute on the main menu or adjust music and effects separately in Settings."
+    ]
+  }
+]
