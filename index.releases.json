@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.3.17",
+    "title": "Air shields and game updates",
+    "notes": [
+      "Hold shield in the air for one second. Two glowing arcs meet above your head when the shield is ready. You can still be hit while it forms.",
+      "Ground shields are instant. Land while holding shield to finish the buildup immediately. Release, dash or attack to cancel it.",
+      "Your glove keeps the same size and fingertip position when switching between menus and matches on high-resolution displays.",
+      "These notes open once when you load a new version. You can always reopen What’s New from the main menu."
+    ]
+  },
+  {
     "version": "0.3.16",
     "title": "Eruption, Vortex and game updates",
     "notes": [
