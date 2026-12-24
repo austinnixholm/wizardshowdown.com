@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.3.18",
+    "title": "Last chances and Jet boosts",
+    "notes": [
+      "At 0 HP you can still fight, shield and dodge. DANGER pulses in your empty health bar. Direct hits now use maximum knockback for that move. You lose a life only when you leave the arena.",
+      "Jet turns gradually and flies faster for up to seven seconds. Hold Dash to boost at triple fuel cost. The ring around the steering stick shows your remaining flight time.",
+      "Adjust mouse sensitivity in Settings for captured aiming during matches.",
+      "Menus now check for updates every 12 seconds and when you return to the tab. Only Later or Escape defers the restart prompt."
+    ]
+  },
+  {
     "version": "0.3.17",
     "title": "Air shields and game updates",
     "notes": [
