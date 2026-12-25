@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.4.2",
+    "title": "Healing spells, bots & better aim",
+    "notes": [
+      "Add Easy, Normal or Hard bots in Match Rules. Play solo or with friends, up to eight fighters. Everyone can open Settings beside Leave in the lobby.",
+      "Fire gets Campfire, Water gets Tide Veil, Earth gets Rockbite and Air gets Cloudlift. Equip your healing spell from the last page of each book.",
+      "Click equipped spells to inspect them. Drag to a slot, select a spell and choose a slot, or use a spell shortcut. Equipped spells swap places.",
+      "Target casting in Settings offers Tap to confirm or Hold and release. A range ring shows the limit. Use Shield to cancel. Walking and crouching keep your target.",
+      "Targeted attacks on gamepad start near the closest opponent in your aim direction. Move the marker with the right stick. It stays put as you walk. Campfire stays manual.",
+      "Main ledges are easier to catch. Thin platforms still let you pass through. Breeze now recharges in 0.44 seconds and Air attacks take a little longer to recharge.",
+      "Look for the new Bored Wizard Studios loading screen. The damage hotspot setting has been removed."
+    ]
+  },
+  {
     "version": "0.4.1",
     "title": "Controller overhaul",
     "notes": [
