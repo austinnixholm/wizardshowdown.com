@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.4.3",
+    "title": "Steadier Skyreach & last lives",
+    "notes": [
+      "In multiplayer, look for the gold YOU arrow. Skyreach holds a steadier view with three or more fighters.",
+      "Bots follow the lobby life limit and stay out after their final knockout.",
+      "Campfire heals you for 10 HP if you’re in the ring when it lights, then 3 HP every 0.75 seconds while nearby.",
+      "At zero HP, your regular shield holds 25 HP. Heal to restore its 50 HP capacity.",
+      "A banner announces staged releases. Open What’s New to check for updates manually."
+    ]
+  },
+  {
     "version": "0.4.2",
     "title": "Healing spells, bots & better aim",
     "notes": [
