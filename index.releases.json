@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.4",
+    "title": "Death healing and cooldowns",
+    "notes": [
+      "Death restores half as much HP from leech. Two half points restore 1 HP. You lose any leftover half point at full health or on a knockout.",
+      "Soul Lantern and Blood Thread still deal 24 damage together. Landing every hit can now restore 11.5 HP.",
+      "Death techniques take about 6–7% longer to recharge. Grave Spark now fires every 0.52 seconds. Kick and shield timing stays the same."
+    ]
+  },
+  {
     "version": "0.5.3",
     "title": "Shields and snares",
     "notes": [
