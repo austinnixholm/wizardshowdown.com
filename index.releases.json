@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.1",
+    "title": "Sign-in and wallet fixes",
+    "notes": [
+      "Browser sign-in now keeps your account connected when you open the shop, join a match or refresh the page. If you signed in on 0.5.0, sign in once more.",
+      "The shop labels the guest wallet and shows free claims for players with unlimited Aether.",
+      "When registration requires a setup code, check your email. The first code is sent automatically. You can request another after a minute."
+    ]
+  },
+  {
     "version": "0.5.0",
     "title": "Death, Arcane and the first collections",
     "notes": [
