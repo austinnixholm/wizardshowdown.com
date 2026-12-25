@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.4.1",
+    "title": "Controller overhaul",
+    "notes": [
+      "Navigate menus with the left stick or D-pad. Settings > Gamepad shows your controller and lets you swap button bindings.",
+      "Dash only happens on a button press. The right stick alone aims and moves ground targets outward from the arrow tip.",
+      "A connected gamepad takes priority over keyboard and mouse. Disconnect it to switch back.",
+      "At zero HP, basic attacks launch you twice as fast. Techniques keep their previous knockback.",
+      "When an update is waiting for active matches, a shared two-minute timer appears in matches and menus. The game reloads at zero."
+    ]
+  },
+  {
     "version": "0.4.0",
     "title": "Controllers and quicker air shields",
     "notes": [
