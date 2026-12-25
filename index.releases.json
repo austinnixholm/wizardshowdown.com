@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.2",
+    "title": "Death spellbook balance",
+    "notes": [
+      "Soul Lantern deals 3 damage per pulse, down from 4. Blood Thread hits for 3, then deals 2 damage on each of its three follow-up ticks.",
+      "A full Lantern and Thread combo deals 24 damage instead of 32. It can still restore up to 23 HP.",
+      "Grave Bloom now deals 9 damage, Hollow Feast deals 7 and Last Rites deals 10. Funeral Bell’s mark adds 4 damage to your next technique.",
+      "Healing, cooldowns, knockback and basic attacks are unchanged."
+    ]
+  },
+  {
     "version": "0.5.1",
     "title": "Sign-in and wallet fixes",
     "notes": [
