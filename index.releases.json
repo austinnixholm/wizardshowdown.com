@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.4.0",
+    "title": "Controllers and quicker air shields",
+    "notes": [
+      "Air shields form in a quarter of a second. The two arcs still show when protection begins. Ground shields stay instant.",
+      "Hold W and tap Space to jump again, or the other way around. Each jump button works independently, including remapped keys and X or Y on a controller.",
+      "Move with the left stick. Flick sideways to dash, tilt down to crouch and double-tap down to drop through thin ledges. Jump with X or Y.",
+      "A attacks. B casts slot 1, Side + B casts slot 2, Down + B casts slot 3 and Up + B casts slot 4. The D-pad also selects spells.",
+      "Aim with the right stick. Place a target and confirm with A or B. Adjust Stick sensitivity in Settings separately from the mouse.",
+      "Either trigger shields. LB dashes or boosts Jet, RB kicks and Start pauses. Open Settings → Gamepad for the full layout.",
+      "In menus, point with the left stick and select with A. Button names follow the Xbox layout."
+    ]
+  },
+  {
     "version": "0.3.18",
     "title": "Last chances and Jet boosts",
     "notes": [
