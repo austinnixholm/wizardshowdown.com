@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.5.3",
+    "title": "Shields and snares",
+    "notes": [
+      "Frost Seal, Icebind and Glyph Lock prevent you from raising a shield while snared. They also interrupt a shield that’s still forming in the air.",
+      "Press shield again once the snare ends. A shield that was already active can still block the spell."
+    ]
+  },
+  {
     "version": "0.5.2",
     "title": "Death spellbook balance",
     "notes": [
