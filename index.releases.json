@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.7.1",
+    "title": "First Light Patch",
+    "notes": [
+      "Once you confirm a ground target, the spell goes off where you aimed, even if you get hit, rooted or knocked out. Warning times and cooldowns are unchanged.",
+      "Rift Step now protects you throughout a 0.2-second hover, then blinks you up to 300 pixels away. You can be hit again as soon as you land.",
+      "Starfall keeps falling if the caster gets hit. The meteor now shatters in a burst of rock that shows the full impact area.",
+      "Boulder flies about 10% faster. A spinning rock now leaves a trail of stone chips and breaks apart on impact."
+    ]
+  },
+  {
     "version": "0.7.0",
     "title": "First Light",
     "notes": [
