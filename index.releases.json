@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.4",
+    "title": "From the Stands",
+    "notes": [
+      "Join a lobby mid-match to save an available spot for the next round. Wait in the lobby or choose Spectate to watch the action. Select Lobby to head back.",
+      "Friends shows who’s in a match. Spectate a friend’s public game straight from the list. Private games still need an invite or code.",
+      "Invite friends from public and private lobbies. Hover over a player’s four spell icons to see their loadout, cooldowns and spell details.",
+      "Look for typing indicators in lobbies, DMs and groups. A soft tap signals new lobby chat. A chime and a glowing Start Match button let the host know when it’s time to play.",
+      "Click a name in lobby chat to add a friend, send a private message or report a player. You can also report a specific DM or group message. Online lobby reports include up to three minutes of recent chat.",
+      "Wizard names now fit in 12 characters. We shortened longer names. You can choose a new name in your profile.",
+      "Keep aiming ground spells through hitstun. You can retry while stunned and cast as soon as you recover. Breath reaches 15% less far and shield contact deals 10% less knockback.",
+      "The Hood, Crown and Bone Crown now sit more naturally on the Gravekeeper skull."
+    ]
+  },
+  {
     "version": "0.7.3",
     "title": "Party Up",
     "notes": [
