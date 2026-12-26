@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.7.0",
+    "title": "First Light",
+    "notes": [
+      "Bomb, Boulder, Skipstone, Sickle and Ricochet release instantly. Other casts have windups you can interrupt. Basic attacks take just 0.05 seconds. Targeted spells cast during their warning, and cooldowns are unchanged.",
+      "Eruption now targets the same tall column and ground splash as Geyser. The magma launches rivals without lifting you.",
+      "Campfire has new art in the arena and spellbook. Everyone in the ring gets a boost to new casts, even rivals. Only the owner heals. Breath now starts with a quick ember at your mouth.",
+      "Backdraft deals a small hit on contact and burns for 2.5 seconds. Gift Burst now pops open in a shower of sparks and snow.",
+      "Starfall hits rivals on its way down and continues to the marked spot. Rift Step teleports instantly and leaves a burst behind.",
+      "Skyreach has new mossy cliffs. Eruption, Geyser and Faultline signal their reach along the ground.",
+      "Mouse sensitivity applies to aiming and Jet steering from the start of a match. The cursor size selector now matches the Fullscreen button.",
+      "Use the Friends icon beside the trophy for direct messages and group chats. Requests and invites show the sender’s portrait in menus.",
+      "Invite friends to a private online lobby or share its code. A chime and a green glow signal when players are ready.",
+      "Select the book on a bot’s card to choose its school. Bots roll four spells each match, with at least one movement spell.",
+      "Find Spell skins in the Dressing room. Browse every book and choose a look for Campfire or your basic attack.",
+      "The first 100 beta players get the First Light Hat, Staff, Boots, golden star basic attack skin and a Beta Tester badge. Returning players get the set when they sign in or refresh."
+    ]
+  },
+  {
     "version": "0.6.1",
     "title": "Community and moderation",
     "notes": [

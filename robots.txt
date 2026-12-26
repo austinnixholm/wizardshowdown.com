@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wizardshowdown.com/sitemap.xml
