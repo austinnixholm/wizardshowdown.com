@@ -18,14 +18,26 @@ gallery.querySelectorAll('button').forEach((button, index) => {
 });
 gallery.classList.add('interactive');
 
-const shelf = document.querySelector('.shelf');
-const books = shelf.querySelectorAll('button');
-function choose(active) {
-  for (const button of books) {
-    button.setAttribute('aria-pressed', button === active);
-    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active;
+// Keep every description readable when scripts are disabled.
+function selector(group) {
+  const buttons = group.querySelectorAll('button');
+  function select(active) {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', button === active);
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active;
+    }
   }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      select(button);
+      // On short screens the spell description can be below the fold.
+      if (group.classList.contains('choices')) {
+        document.getElementById(button.getAttribute('aria-controls')).scrollIntoView({block: 'nearest'});
+      }
+    });
+  }
+  select(buttons[0]);
+  group.hidden = false;
 }
-for (const button of books) button.addEventListener('click', () => choose(button));
-choose(books[0]);
-shelf.hidden = false;
+selector(document.querySelector('.shelf'));
+document.querySelectorAll('.choices').forEach(selector);
