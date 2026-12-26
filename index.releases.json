@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.6.0",
+    "title": "Lobby chat and admin crowns",
+    "notes": [
+      "Chat with your lobby before a match. Press Enter or click Send. Messages stay in the room and use the profanity filter.",
+      "Look for a gold crown beside admins in chat and on the leaderboard.",
+      "Join our Discord from the main menu. The studio credit has moved to the top left.",
+      "Practice quick setups now offer Target dummy and 1 vs 3. You can still build your own lineup with any spellbook."
+    ]
+  },
+  {
     "version": "0.5.7",
     "title": "A gentler Cloudlift and steadier cameras",
     "notes": [
