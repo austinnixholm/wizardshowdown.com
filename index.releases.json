@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.7.2",
+    "title": "Clearer Skies",
+    "notes": [
+      "You can now choose keyboard and mouse or gamepad when a controller connects. Switch in Settings or press F2 to get your cursor back.",
+      "The camera stays closer to the action on every map and eases into position before a respawn. The new HUD puts your spellbook beside your name and lets more of the arena show through.",
+      "Pick My loadout in Practice setup to change spells before a round. Solo sessions start immediately. Practice bots now return after 1.2 seconds with the same 3 seconds of protection as players.",
+      "Movement spells like Tailwind now turn your wizard in the direction you travel.",
+      "Ruby has a new cape and casting poses. Scarves ripple as you move, and weapons tilt forward on a run. Pick a scarf color from a single tile in the Dressing room.",
+      "Gale and Bomb have new projectiles. Gale, Boulder, Tide Veil and Cloudlift have new icons. Look for glowing coals beneath Campfire and a rebuilt upper platform on Skyreach."
+    ]
+  },
+  {
     "version": "0.7.1",
     "title": "First Light Patch",
     "notes": [

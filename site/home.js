@@ -3,15 +3,16 @@ const screenshot = gallery.querySelector('img');
 const caption = gallery.querySelector('span');
 const slides = [
   ['eruption', caption.textContent, screenshot.alt],
-  ['skyreach', 'The floating islands of Skyreach', 'Two wizards between the grassy cliffs of Skyreach'],
-  ['campfire', 'Campfire restores health', 'A wizard healing near a fire in the Observatory']
+  ['skyreach', 'Gale meets Boulder on Skyreach', 'Gale and Boulder fly toward each other as Vortex lifts a wizard above the bridge'],
+  ['campfire', 'Bomb and Breaker on Sunfall', 'A bomb explodes beside a campfire as a wave races across the gap between two wizards']
 ];
+const galleryVersion = new URL(screenshot.src).search;
 let current = 0;
 gallery.querySelectorAll('button').forEach((button, index) => {
   button.addEventListener('click', () => {
     current = (current + (index ? 1 : -1) + slides.length) % slides.length;
     const [name, label, alt] = slides[current];
-    screenshot.src = '/site/' + name + '.webp';
+    screenshot.src = '/site/' + name + '.webp' + galleryVersion;
     screenshot.alt = alt;
     caption.textContent = label;
   });
