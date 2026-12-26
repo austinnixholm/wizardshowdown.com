@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.7",
+    "title": "A gentler Cloudlift and steadier cameras",
+    "notes": [
+      "Cloudlift pulls more gently. You can run out of the outer ring. The inner spiral grabs after 1.15 seconds, up from half a second.",
+      "Freeze, snare or stun the caster to end Cloudlift. That stops the pull, remaining heals and launch. The cooldown still applies.",
+      "Skyreach, Sunfall and Observatory now share the same steady camera in matches starting with three or more fighters, including bots."
+    ]
+  },
+  {
     "version": "0.5.6",
     "title": "Ready, set, showdown!",
     "notes": [
