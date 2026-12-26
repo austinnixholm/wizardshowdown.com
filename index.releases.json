@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.6.1",
+    "title": "Community and moderation",
+    "notes": [
+      "Open Discord from the main menu. If the app doesn’t open, use the web invite or copy the link. Already a member? Choose Open server.",
+      "Admins can mute lobby chat, kick players or restrict multiplayer access. Timed restrictions expire automatically.",
+      "The Bored Wizard Studios credit has moved to the bottom left."
+    ]
+  },
+  {
     "version": "0.6.0",
     "title": "Lobby chat and admin crowns",
     "notes": [
