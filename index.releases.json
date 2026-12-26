@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.5",
+    "title": "Longer Pyre burn and saved controls",
+    "notes": [
+      "Pyre now burns for 2.5 seconds after the last unblocked hit, up from 1 second. Each tick deals 3 damage. Another hit refreshes the burn without stacking it.",
+      "Keyboard, mouse and gamepad bindings now follow your account. Each controller family has its own layout.",
+      "Load the update on the device with your favorite controls first. We’ll import custom bindings if your account has no saved layout yet.",
+      "New server diagnostics help us investigate freezes during multiplayer matches."
+    ]
+  },
+  {
     "version": "0.5.4",
     "title": "Death healing and cooldowns",
     "notes": [
