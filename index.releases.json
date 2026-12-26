@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.6",
+    "title": "Ready, set, showdown!",
+    "notes": [
+      "Every match starts with a big 3, 2, 1. Players and bots can move and cast at GO!",
+      "Your profile now tracks online games, wins, win rate, KOs, deaths and KO/death ratio. Stats start with this update.",
+      "Open the trophy on the main menu to compare wins, KOs and KO/death ratios. Only matches without bots count toward the leaderboard.",
+      "Find your unlocks alongside your regular gear in the Dressing room. Pick All heads to try on the Gravekeeper skull."
+    ]
+  },
+  {
     "version": "0.5.5",
     "title": "Longer Pyre burn and saved controls",
     "notes": [
