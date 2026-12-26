@@ -1,5 +1,16 @@
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
 
+Noto Sans Arabic
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+
+Noto Sans Devanagari
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+
+GNU Unifont 16.0.04 and the game_symbols subset of Unifont Upper
+https://unifoundry.com/pub/unifont/unifont-16.0.04/font-builds/
+Copyright © 1998-2025 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller,
+Johnnie Weaver, David Corbett, Nils Moskopp, Rebecca Bettencourt, Ho-Seok Ee, et al.
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://openfontlicense.org

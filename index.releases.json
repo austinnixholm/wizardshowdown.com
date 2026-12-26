@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.7.3",
+    "title": "Party Up",
+    "notes": [
+      "Open Invite friends beside Copy code in a private lobby. Invite one friend or select several names at once. A green check confirms each invite. Open the message to join.",
+      "The lobby now puts Loadout and Change together below the match rules, with a preview of your spellbook and wizard.",
+      "First Light recipients can preview their rewards at sign-in, equip any combination or keep their current look. New reward emails show all four items.",
+      "Every coat now has a flowing cape, matching arm reach and a front-facing portrait that matches the outfit. Watch the hem lift as you fall.",
+      "More wizard names, chat messages and symbols now display correctly in the browser, including Chinese, Japanese, Korean, Arabic and Cyrillic text.",
+      "Breath reaches 30% farther. Its damage and timing stay the same.",
+      "The Observatory knockout boundary is 20% wider and taller, giving you more room to recover."
+    ]
+  },
+  {
     "version": "0.7.2",
     "title": "Clearer Skies",
     "notes": [
