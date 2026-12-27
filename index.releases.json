@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.5",
+    "title": "Break Free",
+    "notes": [
+      "Break out of binds by tapping Jump, alternating left and right, or mixing both. Icebind and Glyph Lock take three taps. Frost Seal takes four. Watch for a gold flash and listen for the crack. You keep your jumps.",
+      "Hard hits can bounce you off the terrain. Land on another wizard and you’ll slowly slide off.",
+      "Hold shield during hitstun to raise it as soon as you recover and have enough charge. Binds still require a fresh press.",
+      "Watch the purple arrow while a wizard charges Rift Step. It shows which way they’ll teleport.",
+      "Light, medium and heavy knockbacks each have a new sound. We doubled the number of effects that can play at once so fewer sounds drop out in big matches.",
+      "A green dot marks online friends, with offline friends listed separately. Hover over a lobby spell for 0.3 seconds to see its details.",
+      "Leaving a match or Practice for the main menu now asks for confirmation.",
+      "Stronger filters check wizard names and chat. If your name no longer passes, sign in and change it in your profile before joining multiplayer."
+    ]
+  },
+  {
     "version": "0.7.4",
     "title": "From the Stands",
     "notes": [
