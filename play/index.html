@@ -2,10 +2,27 @@
 <html lang="en">
 	<head>
 		<base href="/">
-		<meta name="robots" content="noindex">
+<title>Play Wizard Showdown</title>
+<meta name="description" content="Play Wizard Showdown free in your browser. Choose a spellbook, practice against bots or join a battle with up to eight players.">
+<link rel="canonical" href="https://wizardshowdown.com/play/">
+<meta name="application-name" content="Wizard Showdown">
+<meta name="theme-color" content="#100e2b">
+<link id="-gd-engine-icon" rel="icon" type="image/png" sizes="128x128" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wizardshowdown.com/play/">
+<meta property="og:site_name" content="Wizard Showdown">
+<meta property="og:title" content="Play Wizard Showdown">
+<meta property="og:description" content="Play Wizard Showdown free in your browser. Choose a spellbook, practice against bots or join a battle with up to eight players.">
+<meta property="og:image" content="https://wizardshowdown.com/site/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="426">
+<meta property="og:image:alt" content="Two wizards on floating platforms above the Observatory">
+<meta name="twitter:card" content="summary_large_image">
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Wizard Showdown Observatory</title>
+		
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -92,8 +109,8 @@ body {
 	z-index: 1;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+		
+
 <script>
 // Keep button presses and releases available to Godot.
 for (const type of ['contextmenu', 'mousedown', 'mouseup', 'auxclick']) {
@@ -137,12 +154,12 @@ for (const type of ['contextmenu', 'mousedown', 'mouseup', 'auxclick']) {
 </script>
 	</head>
 	<body>
-		<canvas id="canvas">
+		<canvas id="canvas" aria-label="Play Wizard Showdown">
 			Your browser does not support the canvas tag.
 		</canvas>
 
 		<noscript>
-			Your browser does not support JavaScript.
+			<style>#status {display:none!important}</style><p>Enable JavaScript to play Wizard Showdown, or visit the <a href="/#download">desktop launcher</a> page.</p>
 		</noscript>
 
 		<div id="status">
@@ -167,7 +184,8 @@ for (const type of ['contextmenu', 'mousedown', 'mouseup', 'auxclick']) {
 #studio .dial:after{content:"";position:absolute;inset:6%;border-radius:50%;border:.11em dashed #edb3773b}
 #studio .star{position:absolute;color:#ffe49a;font:normal 1.2em Georgia;filter:drop-shadow(0 0 .36em #f89038)}
 #studio .sleep{position:absolute;right:1em;top:.1em;transform:rotate(12deg);color:#ffdc85;letter-spacing:.12em;animation:twinkle 2s ease-in-out infinite alternate}
-#studio h1{position:relative;font-weight:normal;margin:-.12em 0 0;font-size:4.25em;line-height:.87;color:#fff1ca;text-shadow:0 .055em #bc692e,0 .1em #110b26,0 0 .45em #ffa8524a}
+#studio .studio-title{position:relative;font-weight:normal;margin:-.12em 0 0;font-size:4.25em;line-height:.87;color:#fff1ca;text-shadow:0 .055em #bc692e,0 .1em #110b26,0 0 .45em #ffa8524a}
+#studio h1{margin:0;font:inherit}
 #studio .studio-name{display:flex;align-items:center;justify-content:center;gap:.8em;font-size:1.48em;letter-spacing:.45em;margin:.37em 0 1.75em .45em;color:#ecbd7a}
 #studio .studio-name:before,#studio .studio-name:after{content:"";height:1px;width:3.3em;background:linear-gradient(90deg,transparent,#cc9358)}
 #studio .studio-name:after{transform:rotate(180deg);margin-left:-.45em}
@@ -192,19 +210,19 @@ for (const type of ['contextmenu', 'mousedown', 'mouseup', 'auxclick']) {
     <div class="sleep">z <span style="font-size:1.4em">Z</span></div>
     <img class="hat" src="index.icon.png" alt="">
   </div>
-  <h1>Bored Wizard</h1>
+  <div class="studio-title">Bored Wizard</div>
   <div class="studio-name">STUDIOS</div>
   <div class="track"><div id="fill"></div></div>
-  <div class="readout"><span id="phase">Loading Wizard Showdown</span><output id="percent">0%</output></div>
+  <div class="readout"><h1 id="phase">Loading Wizard Showdown</h1><output id="percent">0%</output></div>
 </div>
 
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js?v=0.7.5"></script>
+		<script src="index.js?v=0.8.0"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57300608,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":75348876,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

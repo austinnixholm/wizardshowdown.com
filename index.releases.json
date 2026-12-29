@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.8.0",
+    "title": "New Horizons",
+    "notes": [
+      "Sign in at wizardshowdown.com to see your profile, check the leaderboards and browse the shop. You can still play in your browser while we prepare the desktop launcher for download.",
+      "Each wizard can be signed in on one device at a time. If you were signed in on several devices, the most recent sign-in stays active.",
+      "Try on the Monk and Necromancer robes. Carry a spellbook, Soul Lantern or Vesper Bell in your free hand or wear it on your belt.",
+      "Compare Aether packs and Lifetime, Monthly and Annual Supporter plans. Payments are currently unavailable. You can still unlock every shop cosmetic with Renown or Aether you already have.",
+      "Tap Shield just before hitting a floor, wall or ceiling to stop a hard launch and recover. Each bounce also costs you more speed.",
+      "Aim a ground spell and click or press Attack to cast. Press Shield or the same spell key to cancel. You can still hold and release to cast.",
+      "Binds stop knockback. A second bind adds time and taps to the escape goal, but you keep the progress you’ve made.",
+      "Grave Bloom sends spikes up through the floor and heals 1 HP per enemy damaged, up to 3 HP per cast. Geyser and Eruption each take one extra second to recharge."
+    ]
+  },
+  {
     "version": "0.7.5",
     "title": "Break Free",
     "notes": [

@@ -124,6 +124,35 @@ li::marker{color:var(--gold)}
 aside{background:radial-gradient(ellipse at bottom,#412d75,transparent),#151339}
 aside h2{margin-bottom:32px}
 aside .play span{font-size:38px}
+.hint a{color:var(--gold);text-decoration:underline;text-underline-offset:.15em}
+.hint a:hover{color:white}
+#download{max-width:910px;margin:48px auto 0;border-top:1px solid #75609c;padding-top:32px;scroll-margin:72px}
+#download .eyebrow{margin-bottom:6px;color:#a4f0df;font-size:20px}
+#download .eyebrow span{font:14px system-ui;vertical-align:2px}
+#download h3{margin:0;color:var(--gold);font:42px/1 var(--pixel)}
+#download>p{max-width:620px;margin:10px auto 24px;color:#e5dffc;font-size:16px}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.platforms li{margin:0;padding:20px 16px 16px;background:linear-gradient(#27234f,#181432);border:2px solid #6e6091;box-shadow:inset 0 2px #403664,0 4px #100e27;border-radius:8px}
+.platforms h4{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;color:var(--cream);font:34px/1 var(--pixel)}
+.platform-icon{display:flex;width:30px;height:30px;fill:currentColor}
+.platform-icon svg{width:100%;height:100%}
+.platforms p{font-size:14px;margin:6px 0 16px;color:#cec8ec}
+.installer,.unreleased{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 4px;border-radius:5px}
+.installer{font:25px/1 var(--pixel);color:#311830;background:linear-gradient(#ffe798,#ffb746);border:2px solid #ffe2a1;box-shadow:inset 0 -3px #ee932d,0 3px #8b4429}
+.installer svg{margin:0;width:20px;height:20px}
+.installer:hover{filter:brightness(1.1)}
+.unreleased{color:#bfb8df;font-size:15px;border-top:1px solid #50476d;border-radius:0}
+#download .windows-note{font-size:14px;color:#d6cfee;margin:24px auto 0;max-width:720px}
+.platforms:has(#file-Windows + .unreleased) + .windows-note{display:none}
+.windows-note strong{color:var(--cream)}
+.browser-play,.guide .intro p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.browser-play{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font:26px/1 var(--pixel)}
+@media(max-width:800px){
+ .platforms{max-width:430px;margin:auto;grid-template-columns:1fr;gap:12px}
+ .platforms li{padding:16px 20px}
+ .platforms p{margin:4px 0 12px}
+ .unreleased{min-height:auto;padding-bottom:0}
+}
 footer{padding:28px 0;gap:20px}
 footer small{color:#c2bbd8}
 footer a{font:24px/1 var(--pixel);min-height:44px}

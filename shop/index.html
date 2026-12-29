@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wizard shop | Wizard Showdown</title>
+<meta name="description" content="Explore Aether packs and compare Lifetime, Monthly and Annual Supporter benefits.">
+<link rel="canonical" href="https://wizardshowdown.com/shop/">
+<meta name="application-name" content="Wizard Showdown">
+<meta name="theme-color" content="#100e2b">
+<link rel="icon" type="image/png" sizes="128x128" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wizardshowdown.com/shop/">
+<meta property="og:site_name" content="Wizard Showdown">
+<meta property="og:title" content="Wizard shop | Wizard Showdown">
+<meta property="og:description" content="Explore Aether packs and compare Lifetime, Monthly and Annual Supporter benefits.">
+<meta property="og:image" content="https://wizardshowdown.com/site/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="426">
+<meta property="og:image:alt" content="Two wizards on floating platforms above the Observatory">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/site/Jersey10.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/site/home.css?v=b05b9904c2">
+<link rel="stylesheet" href="/site/portal.css?v=82fed2f0f6">
+<script src="/site/portal.js?v=77c0cd6f4b" defer></script>
+
+</head>
+<body>
+<svg hidden aria-hidden="true"><symbol id="discord" viewBox="0 0 32 24"><path fill="currentColor" fill-rule="evenodd" d="M6 2Q9 .6 12 .4l1.2 2.4Q16 2.4 19 2.8L20 .4Q23 .6 26 2q5 7 5 17-3 3-8 4l-2-3 3-1.8Q16 22 8 18.2l3 1.8-2 3q-5-1-8-4Q1 9 6 2M8 13a2.8 3.3 0 1 0 5.6 0 2.8 3.3 0 1 0-5.6 0m10.4 0a2.8 3.3 0 1 0 5.6 0 2.8 3.3 0 1 0-5.6 0"/></symbol></svg>
+<header>
+  <nav aria-label="Main">
+    <a draggable="false" class="brand" href="/" aria-label="Wizard Showdown home"><img draggable="false" width="2172" height="724" src="/site/wordmark.png" alt="Wizard Showdown"></a>
+    <div class="links">
+      <a draggable="false" href="/#guide">How to play</a>
+      <a draggable="false" href="/#books">Spellbooks</a>
+      <a draggable="false" href="/leaderboards/">Leaderboards</a>
+      <a draggable="false" href="/shop/">Shop</a>
+      <a draggable="false" href="/about/">About</a>
+    </div>
+    <div class="user-links">
+      <a draggable="false" class="discord" href="https://discord.gg/kPxHdjBuBG" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg aria-hidden="true"><use href="#discord"/></svg></a>
+      <a draggable="false" class="sign" href="/sign-in/"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 1h6v2h2v5h-2v2H7V8H5V3h2zM4 12h12v2h2v5H2v-5h2z"/></svg><span>Sign in</span></a>
+    </div>
+  </nav>
+</header>
+
+<main class="portal shop">
+  <div class="wrap">
+    <div class="title-line">
+      <div><div class="eyebrow">Wizard Showdown</div><h1>Wizard shop</h1></div>
+      <div class="wallet" hidden></div>
+    </div>
+    <div class="shop-bar">
+      <div role="group" class="switch" aria-label="Shop category">
+        <button data-shop="aether" aria-pressed="true"><img draggable="false" src="/site/aether_400.webp" width="32" height="32" alt="">Aether</button>
+        <button id="supporter" data-shop="supporter" aria-pressed="false"><img draggable="false" src="/site/badge_supporter.webp" width="32" height="32" alt="">Supporter</button>
+      </div>
+      <p class="hint-text">USD before tax <b>✦</b> <a draggable="false" href="/about/transparency/">AI &amp; fair play</a></p>
+    </div>
+    <noscript>Enable JavaScript to compare packs and plans.</noscript>
+    <div id="shop-status" role="status">Payments are currently unavailable.</div>
+    <section id="order-status" class="frame" aria-live="polite" hidden></section>
+    <section id="pack-view" hidden>
+      <h2>Aether packs</h2>
+      <p>Unlock cosmetics in the game. Every item sold for Aether is also available for earned Renown.</p>
+      <div class="pack-grid" id="packs"></div>
+    </section>
+    <section id="plan-view" hidden>
+      <h2>Supporter plans</h2>
+      <p>Support development and get a profile badge and weekly Aether. Your combat stats stay the same.</p>
+      <div class="plan-options">
+        <div class="switch" role="group" aria-label="Purchase type">
+          <button data-type="permanent" aria-pressed="true">Lifetime</button>
+          <button data-type="subscription" aria-pressed="false">Subscription</button>
+        </div>
+        <div class="switch" id="period" role="group" aria-label="Billing period" hidden>
+          <button data-period="monthly" aria-pressed="true">Monthly</button>
+          <button data-period="annual" aria-pressed="false">Annual <span class="bonus" id="saving"></span></button>
+        </div>
+      </div>
+      <p id="plan-info"></p>
+      <div id="tiers" role="group" aria-label="Supporter rank"></div>
+      <section class="frame comparison">
+        <h3 id="compare-title"></h3>
+        <div id="compare"></div>
+        <div id="plan-choice"></div>
+      </section>
+      <details><summary>How upgrades and weekly Aether work</summary>
+        <p>Each Lifetime upgrade costs the price difference and adds one month per rank to any reward time left. If that time has ended, the extra months start when you upgrade. Your badge stays forever.</p>
+        <p>The first verified purchase grants Aether right away. Further credits come seven days apart, even if you upgrade midweek. Your new rate applies to the next credit.</p>
+        <p>A subscription pauses unused Lifetime reward time. You receive one weekly payment at the subscription rate and keep the higher badge. Your unused Lifetime time resumes when the subscription ends. Subscriptions don’t count toward Lifetime upgrade prices.</p>
+      </details>
+    </section>
+    <p class="fine">Before you support us, read <a draggable="false" href="/about/transparency/">Development &amp; Transparency</a>, our <a draggable="false" href="/terms/">Terms</a> and <a draggable="false" href="/privacy/">Privacy Policy</a>.</p>
+  </div>
+  <dialog class="frame" id="review" aria-labelledby="review-title">
+    <div class="eyebrow">Sandbox checkout</div>
+    <h2 id="review-title">Review purchase</h2>
+    <p id="review-player"></p><p id="review-price"></p><p id="review-terms"></p>
+    <p>Test cards only. Xsolla opens in a new tab. Return here after payment to check your order.</p>
+    <a draggable="false" href="/about/transparency/">Development &amp; Transparency</a>
+    <div class="actions"><button class="quiet" id="cancel-order" autofocus>Cancel</button><button class="primary" id="place-order">Continue to Xsolla</button></div>
+  </dialog>
+</main>
+
+<footer>
+  <small>© 2026 Bored Wizard Studios</small>
+  <div class="footer-links" role="navigation" aria-label="Studio and support">
+    <a draggable="false" href="/about/">About</a>
+    <a draggable="false" href="/about/transparency/">AI &amp; transparency</a>
+    <a draggable="false" href="/#updates">What's new</a>
+    <a draggable="false" href="/#download">Desktop launcher</a>
+    <a draggable="false" href="/leaderboards/">Leaderboards</a>
+    <a draggable="false" href="/shop/">Shop</a>
+    <a draggable="false" href="/play/">Play now</a>
+    <a draggable="false" href="/sign-in/">Sign in</a>
+    <a draggable="false" href="/sign-up/">Sign up</a>
+    <a draggable="false" href="/help/">Help &amp; Safety</a>
+    <a draggable="false" href="/terms/">Terms</a>
+    <a draggable="false" href="/privacy/">Privacy</a>
+  </div>
+  <a draggable="false" href="https://discord.gg/kPxHdjBuBG" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#discord"/></svg>Join our Discord</a>
+</footer>
+
+</body></html>

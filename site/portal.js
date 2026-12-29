@@ -1,0 +1,556 @@
+(() => {
+  "use strict";
+  const $ = selector => document.querySelector(selector);
+  const preview = location.origin === 'http://127.0.0.1:8051';
+  const api = {
+    'https://wizardshowdown.com': 'https://ws.wizardshowdown.com',
+    'http://127.0.0.1:8050': 'http://127.0.0.1:8787',
+    'http://localhost:8050': 'http://localhost:8787',
+    'http://127.0.0.1:8051': 'http://127.0.0.1:8788'
+  }[location.origin];
+  const local = api?.startsWith('http:');
+  const number = value => value.toLocaleString('en-US');
+  const money = cents => '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+  const date = time => new Date(time * 1000).toLocaleDateString(undefined, {dateStyle:'medium'});
+  const node = (tag, text = '', style = '') => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    el.className = style;
+    return el;
+  };
+  const icon = name => Object.assign(node('img'), {src:'/site/' + name, alt:'', draggable:false});
+  const link = (text, href, style = 'primary') => Object.assign(node('a', text, style), {href, draggable:false});
+  const button = (text, action, style = 'primary') => {
+    const el = node('button', text, style);
+    el.onclick = action;
+    return el;
+  };
+  function message(el, text, ...other) {
+    el.hidden = !text;
+    el.replaceChildren(text, ...other);
+  }
+  function select(key, value) {
+    document.querySelectorAll('[data-' + key + ']').forEach(el =>
+      el.setAttribute('aria-pressed', String(el.dataset[key] === value)));
+  }
+
+  // The profile service owns the session. Never read or persist the cookie in script.
+  async function request(route, body = {}) {
+    if (!api) throw Error('Open Wizard Showdown on its official site or local preview to sign in.');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    let response, data;
+    try {
+      response = await fetch(api + '/v1/' + route, {
+        method:'POST', credentials:'include', cache:'no-store', redirect:'error',
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), signal:controller.signal
+      });
+      data = await response.json();
+    } catch {
+      throw Error('Couldn’t reach the profile service. Check your connection and try again.');
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!response.ok) throw Object.assign(Error(data.error || 'Please try again.'), {status:response.status, data});
+    return data;
+  }
+  const identity = account => ({expected_player:account.player, expected_session:account.generation});
+  let user = null, catalog, offline = '';
+  function signed(route, body = {}) {
+    return request(route, {...body, ...identity(user)});
+  }
+  function showName() {
+    if (!user) return;
+    $('.sign span').textContent = 'My profile';
+    $('.sign').href = '/account/';
+    const profile = $('footer a[href="/sign-in/"]');
+    profile.textContent = 'My profile';
+    profile.href = '/account/';
+    $('footer a[href="/sign-up/"]').hidden = true;
+  }
+  async function current() {
+    try {
+      return await request('me', $('.shop') ? {shop:true} : {});
+    } catch (error) {
+      if (error.status !== 401) throw error;
+      return null;
+    }
+  }
+  const badge = rank => icon('badge_' + rank.name.toLowerCase() + '.webp');
+  function planSelection() {
+    const query = new URLSearchParams(location.search);
+    const rank = catalog.ranks.findIndex(tier => tier.name === query.get('rank'));
+    const kind = query.get('plan');
+    return {index:Math.max(rank, 0), kind:['annual','monthly'].includes(kind) ? kind : 'permanent'};
+  }
+  function wallet() {
+    const box = $('.wallet');
+    box.hidden = !user;
+    if (user) {
+      box.replaceChildren(icon('aether_400.webp'), node('span', (user.unlimited_aether ? '∞' : number(user.aether)) + ' Aether'),
+        icon('renown.png'), node('span', number(user.renown) + ' Renown'));
+    }
+  }
+  function showProfile() {
+    $('.loading').hidden = true;
+    $('#profile').hidden = false;
+    const {profile, stats, supporter} = user;
+    $('#wizard').textContent = profile.username;
+    wallet();
+    const school = profile.spellbook, book = catalog.books[school];
+    $('#school-icon').src = '/site/' + school + '.png';
+    $('#school').textContent = book.name + ' spellbook';
+    const saved = profile.loadouts[school];
+    const equipped = saved?.length === 4 && saved.every(id => Object.hasOwn(book.spells, id)) ? saved : book.defaults;
+    $('#spells').replaceChildren(...equipped.map(id => {
+      const spell = node('div');
+      spell.append(icon('spell-' + school + '-' + id + '.webp'), book.spells[id]);
+      return spell;
+    }));
+    const outfits = user.owned.filter(id => catalog.items[id]);
+    const worn = Object.values(profile.equipped || {});
+    $('.collection').hidden = !outfits.length;
+    $('#collection').textContent = outfits.length + (outfits.length === 1 ? ' cosmetic unlocked' : ' cosmetics unlocked');
+    $('#unlocks').replaceChildren(...outfits.map(id =>
+      node('li', catalog.items[id] + (worn.includes(id) ? ' · Equipped' : ''), worn.includes(id) ? 'gift' : '')));
+    const details = $('#member-details');
+    details.replaceChildren();
+    if (supporter?.rank >= 0) {
+      const rank = supporter.ranks[supporter.rank];
+      details.append(badge(rank), node('h2', rank.name + (supporter.rank ? ' Supporter' : '')));
+      if (supporter.permanent_rank >= 0) {
+        details.append(node('p', 'Lifetime badge · ' + supporter.ranks[supporter.permanent_rank].name));
+      }
+      if (supporter.membership) {
+        details.append(node('p', supporter.ranks[supporter.membership_rank].name + ' ' + supporter.membership +
+          ' subscription through ' + date(supporter.membership_through)));
+        if (supporter.through > supporter.membership_through) details.append(node('p', 'Lifetime reward time paused.'));
+      }
+      if (supporter.weekly) {
+        const until = supporter.membership ? supporter.membership_through : supporter.through;
+        details.append(node('p', supporter.weekly + ' Aether per week through ' + date(until) +
+          (supporter.next ? ' · Next credit ' + date(supporter.next) : '')));
+      } else details.append(node('p', 'Your weekly Aether period has ended. Your badge is permanent.'));
+    } else {
+      details.append(badge(catalog.ranks[0]), node('h2', 'Supporter plans'));
+      if (!preview) details.append(node('p', 'Payments are currently unavailable.'));
+    }
+    $('#record').replaceChildren(...[['online', 'All online'], ['pvp', 'Players only']].map(([key, title]) => {
+      const record = node('div');
+      record.append(node('strong', title));
+      for (const stat of ['games','wins','kos','deaths']) {
+        const cell = node('span', stat === 'kos' ? 'KOs' : stat);
+        cell.prepend(node('b', number(stats[key]?.[stat] ?? 0)));
+        record.append(cell);
+      }
+      return record;
+    }));
+    $('#sign-out').onclick = async event => {
+      event.currentTarget.disabled = true;
+      try {
+        await signed('logout');
+        location.replace('/sign-in/');
+      } catch (error) {
+        if (error.status === 401) return location.reload();
+        message($('#account-alert'), error.message);
+        $('#sign-out').disabled = false;
+      }
+    };
+  }
+
+  function afterAccess() {
+    const next = new URLSearchParams(location.search).get('next');
+    const {index, kind} = planSelection();
+    const plans = new URLSearchParams({rank:catalog.ranks[index].name, plan:kind});
+    const destinations = new Map([['boards','/leaderboards/'], ['supporter','/shop/?' + plans + '#supporter'], ['aether','/shop/']]);
+    location.replace(destinations.get(next) || '/account/');
+  }
+  function access() {
+    if (user) return afterAccess();
+    $('.loading').hidden = true;
+    const form = $('#access'), fields = form.elements, alert = $('#access-error');
+    const submit = $('#submit-access'), emailCode = $('#email-code'), dialog = $('#switch-session');
+    const mode = $('[data-access][aria-current]').dataset.access;
+    form.hidden = false;
+    $('#local-notice').hidden = !local;
+    $('#recover').hidden = mode === 'register' || local;
+    if (offline) message(alert, offline);
+    for (const tab of document.querySelectorAll('[data-access]')) {
+      tab.search = location.search;
+      tab.onclick = event => {
+        if (submit.disabled || tab.dataset.access === mode) event.preventDefault();
+      };
+    }
+    emailCode.onclick = async () => {
+      emailCode.disabled = true;
+      try {
+        await request('setup_code', {email:fields.email.value.trim()});
+        message(alert, 'Check your email for a setup code.');
+      } catch (error) { message(alert, error.message); }
+      finally { emailCode.disabled = false; }
+    };
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      submit.disabled = true;
+      message(alert, '');
+      const input = Object.fromEntries(new FormData(form));
+      if (mode === 'register') Object.assign(input, {character:'0000000', spellbook:'fire', loadouts:{}});
+      try {
+        let result;
+        try { result = await request(mode, input); }
+        catch (error) {
+          if (!error.data?.switch_from) throw error;
+          dialog.returnValue = 'cancel';
+          dialog.showModal();
+          await new Promise(resolve => dialog.addEventListener('close', resolve, {once:true}));
+          if (dialog.returnValue !== 'switch') return;
+          result = await request(mode, {...input, switch_from:error.data.switch_from});
+        }
+        form.reset();
+        try { user = await request('me', identity(result)); }
+        catch (error) {
+          if (error.status === 401) throw Error('Allow cookies for Wizard Showdown, then sign in again.');
+          throw error;
+        }
+        afterAccess();
+      } catch (error) {
+        if (error.data?.setup_required) {
+          fields.setup_code.required = true;
+          fields.setup_code.disabled = fields.setup_code.parentElement.hidden = false;
+          emailCode.hidden = !error.data.can_email;
+          fields.setup_code.focus();
+        }
+        message(alert, error.message);
+      } finally { submit.disabled = false; }
+    };
+  }
+
+  function boards() {
+    const status = $('#board-message'), table = $('#board-data');
+    let metric = 'wins', page = 0, revision = 0;
+    async function load(index) {
+      const ticket = ++revision;
+      table.hidden = true;
+      if (offline) return message(status, offline, button('Retry', () => location.reload()));
+      if (!user) return message(status, 'Sign in to see the rankings and your own standing.',
+        link('Sign in', '/sign-in/?next=boards'));
+      message(status, 'Loading rankings…');
+      try {
+        const data = await signed('me', {leaderboard:metric, page:index});
+        if (ticket !== revision) return;
+        if (!data.total) return message(status, 'No ranked matches yet. Finish an online match without bots to take a spot.');
+        page = data.page;
+        $('#entries').replaceChildren(...data.entries.map(entry => {
+          const row = node('tr', '', entry.mine ? 'me' : '');
+          const ratio = entry.deaths ? (entry.kos / entry.deaths).toFixed(2) : (entry.kos ? '∞' : '0.00');
+          const values = ['#' + entry.place, entry.username + (entry.mine ? ' (you)' : ''), entry.wins,
+            entry.kos, ratio, entry.games];
+          values.forEach((text,i) => {
+            const cell = node('td', text, i === {wins:2,kos:3,ratio:4}[metric] ? 'score' : '');
+            cell.dataset.label = $('#board-data th:nth-child(' + (i+1) + ')').textContent;
+            row.append(cell);
+          });
+          return row;
+        }));
+        $('#standing').textContent = data.me ? 'Your rank · #' + data.me.place + ' of ' + data.total :
+          'Finish an online match without bots to earn a rank.';
+        $('#prev').disabled = !page;
+        $('#next').disabled = (page + 1) * 7 >= data.total;
+        $('#page').textContent = 'Page ' + (page + 1) + ' of ' + Math.ceil(data.total/7);
+        table.hidden = false;
+        message(status, '');
+      } catch (error) {
+        if (ticket === revision) message(status, error.message, button('Refresh', () => location.reload()));
+      }
+    }
+    document.querySelectorAll('[data-metric]').forEach(tab => tab.onclick = () => {
+      metric = tab.dataset.metric;
+      select('metric', metric);
+      load(0);
+    });
+    $('#prev').onclick = () => load(page-1);
+    $('#next').onclick = () => load(page+1);
+    load(0);
+  }
+
+  function shop() {
+    const initial = planSelection();
+    let rank = initial.index, lifetime = initial.kind === 'permanent', cycle = lifetime ? 'monthly' : initial.kind, selected;
+    let order, checkoutURL, busy = false, poll, checks = 0;
+    const review = $('#review'), status = $('#order-status');
+    const sandbox = () => Boolean(preview && user?.sandbox_checkout && !user.unlimited_aether);
+    const supporter = () => location.hash === '#supporter';
+    const ranks = () => user?.supporter?.ranks || catalog.ranks;
+    const previous = () => user?.supporter?.permanent_rank ?? -1;
+    const period = () => lifetime ? 'permanent' : cycle;
+    const term = kind => ({permanent:' once', monthly:'/month', annual:'/year'})[kind];
+    const label = kind => ({permanent:'Lifetime', monthly:'Monthly', annual:'Annual'})[kind];
+    function signInLink() {
+      const query = supporter() ? {next:'supporter',rank:ranks()[rank].name,plan:period()} : {next:'aether'};
+      return '/sign-in/?' + new URLSearchParams(query);
+    }
+
+    // When an upgrade is eligible, the service quotes the exact item for this pair of ranks.
+    function quote(i, kind) {
+      const tier = ranks()[i];
+      for (const [offer, item] of Object.entries(user?.supporter?.offers || {})) {
+        if (item.kind === kind && item.rank === i) return {...item, offer};
+      }
+      return {kind, enabled:false, cents:kind === 'permanent' ? tier.price : tier[kind],
+        months:tier.months, weekly:kind === 'permanent' ? tier.permanent_weekly : tier.weekly};
+    }
+    function purchase(choice, enabled, title, unavailable) {
+      if (!user && preview) return link('Sign in', signInLink(), 'quiet');
+      const active = sandbox() && enabled && !busy && !order;
+      const action = button(active ? title : unavailable || (order || busy ? 'Order pending' : 'Unavailable'), () => {
+        selected = choice;
+        $('#review-player').textContent = 'For ' + user.profile.username + ' · Test account';
+        $('#review-price').textContent = choice.name + ' · ' + choice.price + ' USD before tax';
+        $('#review-terms').textContent = choice.terms;
+        review.showModal();
+      });
+      action.disabled = !active;
+      return action;
+    }
+    function packs() {
+      $('#packs').replaceChildren(...(user?.pack_preview || catalog.packs).map(pack => {
+        const {sku, base_aether:base, aether:total, usd_cents:cents} = pack;
+        const extra = total - base;
+        const card = node('article', '', 'pack frame' + (extra ? ' featured' : ''));
+        const details = extra ? number(base) + ' + ' + number(extra) + ' free' : 'One-time purchase';
+        const title = number(total) + ' Aether';
+        const choice = {name:title, price:money(cents) + ' once', terms:details + '. Adds ' + title + ' in total.',
+          body:{sku, cents, total}, support:false};
+        card.append(icon(sku + '.webp'), node('h3', title), node('p', details, extra ? 'gift' : 'hint-text'));
+        const row = node('div', '', 'price-line');
+        row.append(node('strong', money(cents)), purchase(choice, true, 'Buy pack'));
+        card.append(row);
+        return card;
+      }));
+    }
+    function plans() {
+      select('type', lifetime ? 'permanent' : 'subscription');
+      $('#period').hidden = lifetime;
+      select('period', cycle);
+      $('#saving').textContent = 'Save 2 months';
+      const current = previous(), kind = period();
+      const upgrading = lifetime && current >= 0;
+      const tiers = ranks(), tier = tiers[rank], choice = quote(rank, kind);
+      const member = user?.supporter?.membership;
+      const savings = money(tier.monthly * 12 - tier.annual);
+      const description = lifetime ?
+        (upgrading ? 'You own Lifetime ' + tiers[current].name + '. Upgrade for the difference and add reward time.' :
+          'Pay once. Keep the badge forever. Weekly Aether lasts for the months shown.') :
+        (cycle === 'annual' ? 'Get 12 months for the price of 10. Your plan renews yearly until canceled.' :
+          'Your badge and weekly Aether last while you subscribe. Renews monthly until canceled.');
+      $('#plan-info').textContent = description;
+      $('#tiers').replaceChildren(...tiers.map((tier,i) => {
+        const item = quote(i, kind), owned = lifetime && i <= current;
+        const title = owned ? (i === current ? 'Owned' : 'Included') :
+          (upgrading ? '+' : '') + money(item.cents) + term(kind);
+        const el = button('', () => {
+          rank = i;
+          updatePlanURL();
+          render();
+          $('#tiers').children[i].focus({preventScroll:true});
+        }, 'tier');
+        el.setAttribute('aria-pressed', String(i === rank));
+        el.append(badge(tier), node('strong', tier.name), node('span', title),
+          node('span', number(item.weekly) + ' / week', 'gift'));
+        if (lifetime) el.append(node('span', (upgrading && !owned ? '+' : '') + item.months +
+          (item.months === 1 ? ' month' : ' months')));
+        else if (kind === 'annual') el.append(node('span', 'Save ' + money(tier.monthly*12 - tier.annual), 'bonus'));
+        return el;
+      }));
+      $('#compare-title').textContent = tier.name + ' · Compare benefits';
+      $('#compare').replaceChildren(...['permanent','monthly','annual'].map(method => {
+        const item = quote(rank, method);
+        const permanent = method === 'permanent', owned = permanent && rank <= current;
+        const cell = node('div', '', method === kind ? 'chosen' : '');
+        const title = label(method) + (permanent && !owned && current >= 0 ? ' upgrade' : '');
+        const price = owned ? (rank === current ? 'Owned' : 'Included') : money(item.cents) + term(method);
+        const duration = permanent ? (owned ? 'original reward period' : (current >= 0 ? 'extra time' : 'reward period')) : '';
+        cell.append(node('h4', title), node('strong', price), node('p', item.weekly + ' Aether / week', 'gift'),
+          node('p', permanent ? item.months + (item.months === 1 ? ' month' : ' months') + ' · ' + duration : 'While subscribed'),
+          node('p', permanent ? 'Permanent badge' : 'Active subscriber badge'));
+        if (method === 'annual') cell.append(node('p', 'Save ' + savings + ' vs 12 monthly payments', 'bonus'));
+        return cell;
+      }));
+      const price = money(choice.cents) + term(kind);
+      const title = label(kind) + ' ' + tier.name + (upgrading && rank > current ? ' upgrade' : '');
+      const terms = lifetime ?
+        'Permanent badge. ' + choice.weekly + ' Aether per week for ' + choice.months + (upgrading ? ' additional' : '') +
+          (choice.months === 1 ? ' month.' : ' months.') + (member ? ' Reward time starts after your subscription.' : '') :
+        'Renews ' + (cycle === 'monthly' ? 'monthly' : 'yearly') + ' until canceled. ' + choice.weekly +
+        ' Aether per week while subscribed. Unused Lifetime reward time pauses.';
+      const selection = {name:title, price, terms, body:{offer:choice.offer,cents:choice.cents}, support:true};
+      const unavailable = lifetime && current >= rank ? 'Already included' : !lifetime && member ? 'Already subscribed' : '';
+      let summary = unavailable || title + ' · ' + price;
+      if (!unavailable && member && lifetime) summary += ' · Reward time starts after your subscription.';
+      if (member && !lifetime) summary = 'Current plan · ' + tiers[user.supporter.membership_rank].name + ' ' + member +
+        ' through ' + date(user.supporter.membership_through) + '. Only one subscription can be active.';
+      $('#plan-choice').replaceChildren(node('strong', summary), purchase(selection, choice.enabled,
+        upgrading ? 'Upgrade' : lifetime ? 'Buy Lifetime' : 'Subscribe', unavailable));
+    }
+    function render() {
+      wallet();
+      if (!user) $('.sign').href = signInLink();
+      select('shop', supporter() ? 'supporter' : 'aether');
+      $('#pack-view').hidden = supporter();
+      $('#plan-view').hidden = !supporter();
+      const notice = $('#shop-status');
+      if (offline) message(notice, 'Payments are currently unavailable. ' + offline, button('Retry', () => location.reload(), 'quiet'));
+      else if (sandbox()) {
+        const enabled = Object.values(user.supporter?.offers || {}).some(item => item.enabled && item.kind === period());
+        message(notice, 'Sandbox · Test cards only. No real charges.' +
+          (supporter() && !enabled ? ' These plans are preview only.' : ''));
+      } else if (!user && preview) message(notice, 'Test shop · Sign in with a local test account. No real charges.');
+      else message(notice, 'Payments are currently unavailable.');
+      if (supporter()) plans(); else packs();
+    }
+    for (const key of ['shop','type','period']) {
+      document.querySelectorAll('[data-' + key + ']').forEach(tab => tab.onclick = () => {
+        if (key === 'shop') history.pushState(null, '', tab.dataset.shop === 'supporter' ? '#supporter' : location.pathname);
+        if (key === 'type') lifetime = tab.dataset.type === 'permanent';
+        if (key === 'period') cycle = tab.dataset.period;
+        if (supporter()) updatePlanURL();
+        render();
+      });
+    }
+    function updatePlanURL() {
+      const params = new URLSearchParams({rank:ranks()[rank].name, plan:period()});
+      history.replaceState(null, '', '?' + params + '#supporter');
+    }
+    window.addEventListener('hashchange', () => {
+      if (supporter()) {
+        const {index, kind} = planSelection();
+        rank = index;
+        lifetime = kind === 'permanent';
+        cycle = lifetime ? 'monthly' : kind;
+      }
+      render();
+    });
+    $('#cancel-order').onclick = () => review.close();
+
+    // Recover per-player references from the service, never from URL parameters or storage.
+    function resumeOrder() {
+      if (!sandbox()) return;
+      const pendingSupport = user.supporter?.pending;
+      if (pendingSupport) return {id:pendingSupport.checkout, name:'Supporter purchase', support:true};
+      const item = user.pack_preview.find(pack => pack.sku === user.pending_pack?.sku);
+      if (item) return {id:user.pending_pack.order, name:number(item.aether) + ' Aether',
+        pack:{sku:item.sku, cents:item.usd_cents, total:item.aether}, support:false};
+    }
+    function pending(text) {
+      const controls = [button('Check order', () => { checks = 0; check(); }, 'quiet')];
+      if (checkoutURL) controls.push(Object.assign(link('Open Xsolla', checkoutURL), {target:'_blank', rel:'noopener noreferrer'}));
+      message(status, text, ...controls);
+    }
+    async function check() {
+      if (!order || busy || document.hidden) return;
+      clearTimeout(poll);
+      busy = true;
+      try {
+        const result = await signed(order.support ? 'supporter_order' : 'sandbox_order',
+          {...order.pack, order:order.id});
+        if (result.order !== order.id) throw Error('Unable to confirm this order.');
+        if (result.state === 'new') {
+          pending('Waiting for payment confirmation.');
+          if (++checks < 60) poll = setTimeout(check, 5000);
+          return;
+        }
+        if (!['credited','expired','canceled'].includes(result.state)) throw Error('Order still unconfirmed.');
+        const name = order.name;
+        order = null;
+        checkoutURL = null;
+        message(status, result.state === 'credited' ? name + ' confirmed. Your account has been updated.' :
+          'Order ' + result.state + '. No new rewards were added.');
+        status.classList.toggle('received', result.state === 'credited');
+        user = await signed('me', {shop:true});
+        order = resumeOrder();
+        if (order) {
+          render();
+          checks = 0;
+          poll = setTimeout(check, 1000);
+        }
+      } catch (error) {
+        if (error.status === 401) return location.reload();
+        if (error.status === 400) order = null;
+        if (order) pending(error.message);
+        else message(status, error.message, button('Refresh', () => location.reload(), 'quiet'));
+      } finally {
+        busy = false;
+        if (!order) render();
+      }
+    }
+    $('#place-order').onclick = async () => {
+      if (!selected || busy || order || !sandbox()) return;
+      const choice = selected;
+      selected = null;
+      busy = true;
+      review.close();
+      const popup = window.open('about:blank', '_blank');
+      if (popup) popup.opener = null;
+      render();
+      status.classList.remove('received');
+      message(status, 'Creating your test order…');
+      try {
+        const result = await signed(choice.support ? 'supporter_checkout' : 'sandbox_checkout', choice.body);
+        const url = new URL(result.url);
+        if (url.origin !== 'https://sandbox-secure.xsolla.com' || url.pathname !== '/paystation4/' ||
+            !url.searchParams.get('token') || !result.order) throw Error('Invalid checkout response.');
+        checkoutURL = url.href;
+        order = {id:result.order, support:choice.support, pack:choice.support ? {} : choice.body, name:choice.name};
+        checks = 0;
+        pending('Waiting for payment confirmation. Return here after checkout.');
+        if (popup && !popup.closed) popup.location.replace(checkoutURL);
+        poll = setTimeout(check, 5000);
+      } catch (error) {
+        if (popup && !popup.closed) popup.close();
+        if (error.status === 401) return location.reload();
+        message(status, error.message, button('Refresh', () => location.reload(), 'quiet'));
+      } finally {
+        busy = false;
+        render();
+        status.scrollIntoView({block:'nearest'});
+      }
+    };
+    order = resumeOrder();
+    render();
+    if (order) check();
+    window.addEventListener('focus', check);
+    document.addEventListener('visibilitychange', check);
+  }
+
+  async function start() {
+    for (const el of document.querySelectorAll('.links a, .sign')) {
+      if (!el.hash && location.pathname.startsWith(el.pathname)) el.setAttribute('aria-current','page');
+    }
+    if (!api && !$('.portal')) return;
+    const content = $('.account,.access,.shop') ? fetch('/site/catalog.json', {cache:'no-cache'}).then(res => res.json()) : null;
+    [user, catalog] = await Promise.all([current().catch(error => { offline = error.message; return null; }), content]);
+    showName();
+    if ($('.account')) {
+      if (!user) return location.replace('/sign-in/' + location.search);
+      showProfile();
+    }
+    if ($('.access')) access();
+    if ($('.boards')) boards();
+    if ($('.shop')) shop();
+    // Refresh stale account pages after sign-out or a switch in a different tab.
+    window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+    window.addEventListener('focus', async () => {
+      if (document.hidden || $('#submit-access')?.disabled) return;
+      try {
+        const latest = await current();
+        if (latest?.generation !== user?.generation || latest?.player !== user?.player) return location.reload();
+        if (latest && $('.account')) { user = latest; showProfile(); }
+      } catch { /* Leave the page intact on temporary loss of connectivity. */ }
+    });
+  }
+  start().catch(() => {
+    const root = $('.portal .wrap');
+    if (root) root.replaceChildren(node('p', 'Couldn’t load this page.'), button('Try again', () => location.reload()));
+  });
+})();

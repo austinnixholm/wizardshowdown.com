@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wizardshowdown.com/</loc></url>
+  <url><loc>https://wizardshowdown.com/play/</loc></url>
+  <url><loc>https://wizardshowdown.com/sign-in/</loc></url>
+  <url><loc>https://wizardshowdown.com/sign-up/</loc></url>
   <url><loc>https://wizardshowdown.com/about/</loc></url>
+  <url><loc>https://wizardshowdown.com/about/transparency/</loc></url>
+  <url><loc>https://wizardshowdown.com/leaderboards/</loc></url>
+  <url><loc>https://wizardshowdown.com/shop/</loc></url>
   <url><loc>https://wizardshowdown.com/help/</loc></url>
   <url><loc>https://wizardshowdown.com/terms/</loc></url>
   <url><loc>https://wizardshowdown.com/privacy/</loc></url>
