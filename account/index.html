@@ -23,8 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/site/Jersey10.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/site/home.css?v=416b12faf6">
-<link rel="stylesheet" href="/site/portal.css?v=82fed2f0f6">
-<script src="/site/portal.js?v=77c0cd6f4b" defer></script>
+<link rel="stylesheet" href="/site/portal.css?v=9778a35f65">
+<script src="/site/portal.js?v=82d74e6158" defer></script>
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -70,6 +70,16 @@
             <h2>Match record</h2>
             <div id="record"></div>
             <a draggable="false" class="text-link" href="/leaderboards/">View leaderboards</a>
+          </section>
+          <section class="frame" id="email-preferences" aria-labelledby="email-heading">
+            <h2 id="email-heading">Email preferences</h2>
+            <p id="release-status" role="status"></p>
+            <div class="actions">
+              <button class="quiet" id="release-toggle" hidden></button>
+              <button class="text-link" id="release-resend" hidden>Resend confirmation</button>
+            </div>
+            <p class="error" id="release-error" role="alert" hidden></p>
+            <p class="hint-text">You’ll still receive account emails like password resets.</p>
           </section>
         </div>
       </div>

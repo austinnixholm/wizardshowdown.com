@@ -91,11 +91,63 @@
         icon('renown.png'), node('span', number(user.renown) + ' Renown'));
     }
   }
+  let resendTimer, preferenceVersion = 0, savingPreference = false;
+  function emailPreferences() {
+    const toggle = $('#release-toggle'), resend = $('#release-resend');
+    if (!toggle) return;
+    clearTimeout(resendTimer);
+    const {state, retry_seconds:wait} = user.release_emails || {};
+    const pending = state === 'pending' || state === 'failed';
+    const enabled = state === 'on';
+    const status = $('#release-status');
+    toggle.hidden = !state;
+    resend.hidden = !pending;
+    if (!state) {
+      status.textContent = 'Release email preferences are temporarily unavailable.';
+      return;
+    }
+    const label = enabled ? 'Release emails are on.' : 'Release emails are off.';
+    const note = state === 'pending' ? 'Check your inbox to confirm within 24 hours.' :
+      state === 'failed' ? 'We couldn’t send your confirmation. Please try again.' :
+      enabled ? 'We’ll email you about major updates and new features.' :
+      'Get occasional news about major updates and new features.';
+    status.replaceChildren(node('strong', label), ' ' + note);
+    toggle.textContent = enabled ? 'Unsubscribe' : pending ? 'Cancel request' : 'Get release emails';
+    toggle.disabled = false;
+    resend.disabled = wait > 0;
+    resend.textContent = wait > 0 ? 'Resend available in a minute' : 'Resend confirmation';
+    if (pending && wait > 0) resendTimer = setTimeout(() => {
+      resend.disabled = false;
+      resend.textContent = 'Resend confirmation';
+    }, wait * 1000);
+
+    async function update(subscribe) {
+      if (savingPreference) return;
+      clearTimeout(resendTimer);
+      savingPreference = toggle.disabled = resend.disabled = true;
+      preferenceVersion++;
+      message($('#release-error'), '');
+      status.textContent = subscribe ? 'Requesting a confirmation email…' : 'Saving your preference…';
+      try {
+        const result = await signed('email_preferences', {release_emails:subscribe});
+        user.release_emails = result.release_emails;
+      } catch (error) {
+        if (error.status === 401) return location.reload();
+        message($('#release-error'), error.message);
+      } finally {
+        savingPreference = false;
+        emailPreferences();
+      }
+    }
+    toggle.onclick = () => update(!enabled && !pending);
+    resend.onclick = () => update(true);
+  }
   function showProfile() {
     $('.loading').hidden = true;
     $('#profile').hidden = false;
     const {profile, stats, supporter} = user;
     $('#wizard').textContent = profile.username;
+    emailPreferences();
     wallet();
     const school = profile.spellbook, book = catalog.books[school];
     $('#school-icon').src = '/site/' + school + '.png';
@@ -158,12 +210,13 @@
     };
   }
 
-  function afterAccess() {
+  function afterAccess(requestedEmails = false) {
     const next = new URLSearchParams(location.search).get('next');
     const {index, kind} = planSelection();
     const plans = new URLSearchParams({rank:catalog.ranks[index].name, plan:kind});
     const destinations = new Map([['boards','/leaderboards/'], ['supporter','/shop/?' + plans + '#supporter'], ['aether','/shop/']]);
-    location.replace(destinations.get(next) || '/account/');
+    const profile = requestedEmails || next === 'email' ? '/account/#email-preferences' : '/account/';
+    location.replace(destinations.get(next) || profile);
   }
   function access() {
     if (user) return afterAccess();
@@ -195,7 +248,8 @@
       submit.disabled = true;
       message(alert, '');
       const input = Object.fromEntries(new FormData(form));
-      if (mode === 'register') Object.assign(input, {character:'0000000', spellbook:'fire', loadouts:{}});
+      if (mode === 'register') Object.assign(input, {character:'0000000', spellbook:'fire', loadouts:{},
+        release_emails:fields.release_emails?.checked === true});
       try {
         let result;
         try { result = await request(mode, input); }
@@ -213,7 +267,7 @@
           if (error.status === 401) throw Error('Allow cookies for Wizard Showdown, then sign in again.');
           throw error;
         }
-        afterAccess();
+        afterAccess(input.release_emails === true);
       } catch (error) {
         if (error.data?.setup_required) {
           fields.setup_code.required = true;
@@ -532,8 +586,9 @@
     [user, catalog] = await Promise.all([current().catch(error => { offline = error.message; return null; }), content]);
     showName();
     if ($('.account')) {
-      if (!user) return location.replace('/sign-in/' + location.search);
+      if (!user) return location.replace('/sign-in/' + (location.hash === '#email-preferences' ? '?next=email' : location.search));
       showProfile();
+      if (location.hash === '#email-preferences') $('#email-preferences')?.scrollIntoView();
     }
     if ($('.access')) access();
     if ($('.boards')) boards();
@@ -541,9 +596,11 @@
     // Refresh stale account pages after sign-out or a switch in a different tab.
     window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
     window.addEventListener('focus', async () => {
-      if (document.hidden || $('#submit-access')?.disabled) return;
+      if (document.hidden || $('#submit-access')?.disabled || savingPreference) return;
+      const version = preferenceVersion;
       try {
         const latest = await current();
+        if (version !== preferenceVersion) return;
         if (latest?.generation !== user?.generation || latest?.player !== user?.player) return location.reload();
         if (latest && $('.account')) { user = latest; showProfile(); }
       } catch { /* Leave the page intact on temporary loss of connectivity. */ }
