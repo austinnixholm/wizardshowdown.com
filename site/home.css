@@ -142,9 +142,7 @@ aside .play span{font-size:38px}
 .installer svg{margin:0;width:20px;height:20px}
 .installer:hover{filter:brightness(1.1)}
 .unreleased{color:#bfb8df;font-size:15px;border-top:1px solid #50476d;border-radius:0}
-#download .windows-note{font-size:14px;color:#d6cfee;margin:24px auto 0;max-width:720px}
-.platforms:has(#file-Windows + .unreleased) + .windows-note{display:none}
-.windows-note strong{color:var(--cream)}
+.platforms .install-note{font-size:14px;color:#e5dffc;margin:16px auto 0;line-height:1.45;text-wrap:pretty}
 .browser-play,.guide .intro p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .browser-play{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font:26px/1 var(--pixel)}
 @media(max-width:800px){
