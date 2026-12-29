@@ -218,6 +218,48 @@
     const profile = requestedEmails || next === 'email' ? '/account/#email-preferences' : '/account/';
     location.replace(destinations.get(next) || profile);
   }
+  async function offerReleaseEmails(mode) {
+    const prompt = $('#release-prompt');
+    if (!prompt?.showModal) return false;
+    const yes = $('#request-news'), no = $('#decline-news');
+    const choice = await new Promise(resolve => {
+      yes.onclick = () => resolve(true);
+      no.onclick = () => resolve(false);
+      prompt.oncancel = event => { event.preventDefault(); resolve(false); };
+      prompt.showModal();
+    });
+    yes.disabled = no.disabled = true;
+    const details = $('#prompt-details');
+    details.setAttribute('role', 'status');
+    details.textContent = choice ? 'Requesting a confirmation email…' : 'Saving your choice…';
+    let requested = false;
+    try {
+      const result = await signed('email_preferences', {
+        release_emails:choice, prompt:mode === 'register' ? 'signup' : 'login'
+      });
+      if (!choice) {
+        prompt.close();
+        return false;
+      }
+      requested = result.release_emails.state === 'pending';
+      details.textContent = requested ? 'Use the link in your email within 24 hours to confirm release emails.' :
+        'Check Email preferences on your profile to see your current choice.';
+    } catch (error) {
+      if (error.status === 401) { location.reload(); return false; }
+      details.textContent = 'We couldn’t save that choice. You can manage release emails in your profile.';
+    }
+    $('#prompt-heading').textContent = requested ? 'Check your inbox' : 'Email preferences';
+    no.hidden = true;
+    yes.disabled = false;
+    yes.textContent = 'Continue';
+    yes.focus();
+    await new Promise(resolve => {
+      yes.onclick = resolve;
+      prompt.oncancel = resolve;
+    });
+    prompt.close();
+    return requested;
+  }
   function access() {
     if (user) return afterAccess();
     $('.loading').hidden = true;
@@ -234,22 +276,55 @@
         if (submit.disabled || tab.dataset.access === mode) event.preventDefault();
       };
     }
-    emailCode.onclick = async () => {
-      emailCode.disabled = true;
-      try {
-        await request('setup_code', {email:fields.email.value.trim()});
-        message(alert, 'Check your email for a setup code.');
-      } catch (error) { message(alert, error.message); }
-      finally { emailCode.disabled = false; }
+    const verify = $('#verify-signup') || fields.setup_code.parentElement;
+    const hint = $('#verification-hint');
+    if (hint) hint.hidden = local;
+    const codeStatus = $('#code-status') || alert;
+    let resendTimer;
+    fields.email.oninput = () => {
+      if (verify.hidden) return;
+      clearTimeout(resendTimer);
+      fields.setup_code.value = '';
+      fields.setup_code.required = false;
+      fields.setup_code.disabled = verify.hidden = true;
+      if (hint) hint.hidden = local;
+      emailCode.disabled = false;
+      submit.textContent = 'Create account';
+      message(alert, '');
     };
+    async function sendCode() {
+      const address = fields.email.value.trim();
+      emailCode.disabled = fields.email.readOnly = submit.disabled = true;
+      message(alert, '');
+      message(codeStatus, 'Sending your code…');
+      try {
+        const sent = await request('setup_code', {email:address});
+        fields.setup_code.value = '';
+        message(codeStatus, 'Enter the six-digit code sent to ' + address + '. It expires in ' + sent.minutes + ' minutes.');
+        emailCode.textContent = 'Resend available in a minute';
+        resendTimer = setTimeout(() => {
+          emailCode.textContent = 'Resend code';
+          emailCode.disabled = false;
+        }, 60000);
+      } catch (error) {
+        message(codeStatus, 'Use the latest code for ' + address + '.');
+        message(alert, error.message);
+        emailCode.textContent = 'Resend code';
+        emailCode.disabled = false;
+      } finally {
+        fields.email.readOnly = submit.disabled = false;
+        fields.setup_code.focus();
+      }
+    }
+    emailCode.onclick = sendCode;
     form.onsubmit = async event => {
       event.preventDefault();
       if (submit.disabled) return;
       submit.disabled = true;
       message(alert, '');
       const input = Object.fromEntries(new FormData(form));
-      if (mode === 'register') Object.assign(input, {character:'0000000', spellbook:'fire', loadouts:{},
-        release_emails:fields.release_emails?.checked === true});
+      if (mode === 'register') Object.assign(input, {character:'0000000', spellbook:'fire', loadouts:{}});
+      fields.email.readOnly = true;
       try {
         let result;
         try { result = await request(mode, input); }
@@ -267,16 +342,27 @@
           if (error.status === 401) throw Error('Allow cookies for Wizard Showdown, then sign in again.');
           throw error;
         }
-        afterAccess(input.release_emails === true);
+        afterAccess(result.offer_release_emails && await offerReleaseEmails(mode));
       } catch (error) {
-        if (error.data?.setup_required) {
+        if (mode === 'register' && error.data?.setup_required) {
+          const initial = verify.hidden;
+          if (hint) hint.hidden = true;
+          if (!error.data.email_otp) {
+            fields.setup_code.maxLength = 128;
+            fields.setup_code.inputMode = 'text';
+            fields.setup_code.removeAttribute('pattern');
+            emailCode.textContent = 'Email me a code';
+          }
           fields.setup_code.required = true;
-          fields.setup_code.disabled = fields.setup_code.parentElement.hidden = false;
+          fields.setup_code.disabled = verify.hidden = false;
           emailCode.hidden = !error.data.can_email;
+          submit.textContent = 'Verify and create account';
+          if (initial && error.data.email_otp && error.data.can_email) return await sendCode();
           fields.setup_code.focus();
+          fields.setup_code.select();
         }
         message(alert, error.message);
-      } finally { submit.disabled = false; }
+      } finally { fields.email.readOnly = submit.disabled = false; }
     };
   }
 

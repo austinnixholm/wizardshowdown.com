@@ -23,8 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/site/Jersey10.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/site/home.css?v=416b12faf6">
-<link rel="stylesheet" href="/site/portal.css?v=9778a35f65">
-<script src="/site/portal.js?v=82d74e6158" defer></script>
+<link rel="stylesheet" href="/site/portal.css?v=18762a5571">
+<script src="/site/portal.js?v=54d3147b3e" defer></script>
 
 </head>
 <body>
@@ -63,12 +63,13 @@
         <p id="local-notice" class="notice" hidden>Local preview. Use a test account. Your progress resets when the preview server stops.</p>
         <p class="loading" role="status">Checking your session…</p>
         <form id="access" hidden method="post" action="/sign-in/">
-          
           <label>Email address<input required type="email" name="email" autocomplete="username" maxlength="254"></label>
           <label>Password<input required type="password" name="password" minlength="12" maxlength="128" autocomplete="current-password"></label>
-          
-          <label hidden>Private setup code<input name="setup_code" autocomplete="one-time-code" disabled></label>
-          <button hidden type="button" class="text-link" id="email-code">Email me a code</button>
+          <div id="verify-signup" hidden>
+            <label>Email verification code<input name="setup_code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" aria-describedby="code-status" disabled></label>
+            <p id="code-status" role="status" class="hint-text"></p>
+            <button type="button" class="text-link" id="email-code">Resend code</button>
+          </div>
           <p id="access-error" class="error" role="alert" hidden></p>
           <button class="primary" id="submit-access" type="submit">Sign in</button>
           <a draggable="false" class="text-link" id="recover" hidden href="https://ws.wizardshowdown.com/reset/">Forgot your password?</a>
@@ -81,6 +82,15 @@
     <h2 id="switch-title">Switch devices?</h2>
     <p>This wizard is already signed in. Continuing will disconnect the other device, including any match in progress.</p>
     <form method="dialog" class="actions"><button class="quiet" value="cancel" autofocus>Cancel</button><button class="primary" value="switch">Switch and sign in</button></form>
+  </dialog>
+  <dialog id="release-prompt" class="frame" aria-labelledby="prompt-heading" aria-describedby="prompt-details">
+    <div class="eyebrow">✦ Wizard Showdown ✦</div>
+    <h2 id="prompt-heading">Want to hear about major updates?</h2>
+    <p id="prompt-details">Get occasional emails about new features and releases. We’ll send a confirmation link. You can unsubscribe anytime.</p>
+    <div class="actions">
+      <button type="button" class="quiet" id="decline-news" autofocus>No thanks</button>
+      <button type="button" class="primary" id="request-news">Keep me updated</button>
+    </div>
   </dialog>
 </main>
 
