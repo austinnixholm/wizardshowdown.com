@@ -143,7 +143,7 @@ dialog .actions{justify-content:end;margin-top:24px}
 .rank-grid span{position:absolute;top:12px;left:16px;color:var(--tint);font:24px/1 var(--pixel)}
 .rank-grid img{margin:0 auto 6px;filter:drop-shadow(0 4px 4px #100b23);image-rendering:pixelated}
 .rank-grid h3{color:var(--tint);font-size:36px}
-.rank-grid strong{display:block;color:var(--cream);font:24px/1.2 var(--pixel);margin:3px 0 12px}
+.rank-grid strong{display:block;color:var(--cream);font:20px/1.2 var(--pixel);margin:3px -6px 12px;text-wrap:balance}
 .rank-grid p{border-top:1px solid var(--stroke);padding-top:12px;line-height:1.45;color:#e3ddfe}
 .plan-options{margin:20px 0 12px}
 .plan-options .bonus{font:20px/1 var(--pixel)}
@@ -167,9 +167,9 @@ dialog .actions{justify-content:end;margin-top:24px}
  nav{font-size:23px}.brand{width:24vw}.links{gap:16px}
  .profile-grid{grid-template-columns:35% 1fr}
  .pack{padding:18px}
+ .rank-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:950px){
- .rank-grid{grid-template-columns:repeat(2,1fr)}
  nav{flex-wrap:wrap;padding:10px 0;gap:6px;font-size:24px}
  .brand{width:min(52vw,320px)}
  .links{order:3;width:100%;justify-content:space-around;padding:8px 0 4px}
