@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.8.1",
+    "title": "Quick Play",
+    "notes": [
+      "Find a 1v1 duel or join a free-for-all with 3 to 8 wizards. Set your maximum group size and watch players join as you wait.",
+      "Free-for-all starts when the group fills or 15 seconds after the third player joins. Bots can fill empty seats after three minutes. Choose Players only to wait for human opponents.",
+      "Host a private lobby for custom matches. Share the code or invite friends directly. LAN discovery is unchanged.",
+      "Earn account and spellbook XP for active play in completed online matches. Reach account level 100 and level 50 in each book. Check your progress after each match.",
+      "Each technique you use earns one mastery mark per completed match. All six spellbooks and all 49 techniques are available from level 1."
+    ]
+  },
+  {
     "version": "0.8.0",
     "title": "New Horizons",
     "notes": [

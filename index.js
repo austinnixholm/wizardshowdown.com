@@ -147,7 +147,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			loaded: 0,
 			done: false,
 		};
-		return fetch(file + '?v=0.8.0-0488e06febc5').then(function (response) {
+		return fetch(file + '?v=0.8.1-49844f5c8443').then(function (response) {
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
 			}

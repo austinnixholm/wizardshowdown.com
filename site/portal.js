@@ -147,6 +147,7 @@
     $('#profile').hidden = false;
     const {profile, stats, supporter} = user;
     $('#wizard').textContent = profile.username;
+    $('#account-level').textContent = user.xp ? ' · Level ' + user.xp.level : '';
     emailPreferences();
     wallet();
     const school = profile.spellbook, book = catalog.books[school];
@@ -167,7 +168,9 @@
       node('li', catalog.items[id] + (worn.includes(id) ? ' · Equipped' : ''), worn.includes(id) ? 'gift' : '')));
     const details = $('#member-details');
     details.replaceChildren();
-    if (preview && supporter?.rank >= 0) {
+    if (user.payments?.membership) {
+      details.append(node('h2', '✦ Supporter', 'gift'), node('p', 'Active through ' + date(user.payments.through)));
+    } else if (preview && supporter?.rank >= 0) {
       const rank = supporter.ranks[supporter.rank];
       details.append(badge(rank), node('h2', rank.name + (supporter.rank ? ' Supporter' : '')));
       if (supporter.permanent_rank >= 0) {
@@ -185,7 +188,8 @@
       } else details.append(node('p', 'Your weekly Aether period has ended. Your badge is permanent.'));
     } else {
       details.append(icon('badge_supporter.webp'), node('h2', 'Supporter ranks'));
-      if (!preview) details.append(node('p', 'Payments are currently unavailable.'));
+      if (user.payments) details.append(node('p', money(user.payments.cents) + ' in lifetime contributions'));
+      else if (!preview) details.append(node('p', 'Payments are currently unavailable.'));
     }
     $('#record').replaceChildren(...[['online', 'All online'], ['pvp', 'Players only']].map(([key, title]) => {
       const record = node('div');
@@ -420,6 +424,9 @@
     let order, checkoutURL, busy = false, poll, checks = 0;
     const review = $('#review'), status = $('#order-status');
     const sandbox = () => Boolean(preview && user?.sandbox_checkout && !user.unlimited_aether);
+    const billing = () => !preview && !user?.unlimited_aether && api &&
+      user?.payments?.mode === (local ? 'sandbox' : 'live') ? user.payments : null;
+    const live = () => billing()?.mode === 'live';
     const supporter = () => location.hash === '#supporter';
     const ranks = () => user?.supporter?.ranks || catalog.ranks;
     const previous = () => user?.supporter?.permanent_rank ?? -1;
@@ -443,10 +450,12 @@
     }
     function purchase(choice, enabled, title, unavailable) {
       if (!user && preview) return link('Sign in', signInLink(), 'quiet');
-      const active = sandbox() && enabled && !busy && !order;
+      const active = (sandbox() || billing()) && enabled && !busy && !order;
       const action = button(active ? title : unavailable || (order || busy ? 'Order pending' : 'Unavailable'), () => {
         selected = choice;
-        $('#review-player').textContent = 'For ' + user.profile.username + ' · Test account';
+        $('#review-player').textContent = 'For ' + user.profile.username + (live() ? '' : ' · Test account');
+        $('#review .eyebrow').textContent = live() ? 'Xsolla checkout' : 'Sandbox checkout';
+        $('#test-only').hidden = live();
         $('#review-price').textContent = choice.name + ' · ' + choice.price + ' USD before tax';
         $('#review-terms').textContent = choice.terms;
         review.showModal();
@@ -465,7 +474,7 @@
           body:{sku, cents, total}, support:false};
         card.append(icon(sku + '.webp'), node('h3', title), node('p', details, extra ? 'gift' : 'hint-text'));
         const row = node('div', '', 'price-line');
-        row.append(node('strong', money(cents)), purchase(choice, true, 'Buy pack'));
+        row.append(node('strong', money(cents)), purchase(choice, sandbox() || billing()?.packs, 'Buy pack'));
         card.append(row);
         return card;
       }));
@@ -534,8 +543,48 @@
       $('#plan-choice').replaceChildren(node('strong', summary), purchase(selection, choice.enabled,
         upgrading ? 'Upgrade' : lifetime ? 'Buy Lifetime' : 'Subscribe', unavailable));
     }
+    async function manage() {
+      if (busy) return;
+      busy = true;
+      const popup = window.open('about:blank', '_blank');
+      if (popup) popup.opener = null;
+      try {
+        const {url} = await signed('membership_manage');
+        if (!url.startsWith('https://subscriptions-user-account.xsolla.com/?')) throw Error('Invalid account link.');
+        if (popup && !popup.closed) popup.location.replace(url);
+        else location.assign(url);
+      } catch (error) {
+        if (popup && !popup.closed) popup.close();
+        message(status, error.message);
+      } finally { busy = false; }
+    }
+    function memberships() {
+      const state = billing();
+      const section = $('#membership-view');
+      section.hidden = !state || !supporter() || !(state.manage || Object.keys(state.plans).length || state.cents);
+      if (section.hidden) return;
+      const row = node('div', '', 'actions');
+      section.replaceChildren(node('h2', '✦ Supporter'), node('p', money(state.cents) + ' in lifetime contributions', 'gift'));
+      if (state.membership) {
+        section.append(node('p', 'Supporter badge active through ' + date(state.through) + '. Manage renewals and cancellation in Xsolla.'));
+      } else if (Object.keys(state.plans).length) {
+        section.append(node('p', 'Wear a Supporter badge while subscribed. Each payment counts toward lifetime ranks. No recurring Aether.'),
+          node('p', 'Renews automatically until canceled. Manage your plan here through Xsolla.', 'hint-text'));
+        for (const kind of ['monthly','annual']) {
+          const cents = state.plans[kind];
+          if (!cents) continue;
+          const price = money(cents) + term(kind);
+          const choice = {name:'Supporter',price,body:{sku:kind,cents},support:true,
+            terms:'Renews automatically at ' + price + ' before tax until canceled. Your badge lasts through the paid period. No recurring Aether.'};
+          row.append(purchase(choice, true, price));
+        }
+      }
+      if (state.manage) row.append(button('Manage billing', manage, 'quiet'));
+      section.append(row);
+    }
     function render() {
       wallet();
+      memberships();
       if (!user) $('.sign').href = signInLink();
       select('shop', supporter() ? 'supporter' : 'aether');
       $('#pack-view').hidden = supporter();
@@ -544,6 +593,9 @@
       $('#rank-view').hidden = !supporter() || preview;
       const notice = $('#shop-status');
       if (offline) message(notice, 'Payments are currently unavailable. ' + offline, button('Retry', () => location.reload(), 'quiet'));
+      else if (billing() && !live()) message(notice, 'Sandbox · Test cards only. No real charges.');
+      else if (live() && (supporter() ? Object.keys(billing().plans).length || billing().manage : billing().packs))
+        message(notice, 'Review the total in Xsolla before you pay.');
       else if (sandbox()) {
         const enabled = Object.values(user.supporter?.offers || {}).some(item => item.enabled && item.kind === period());
         message(notice, 'Sandbox · Test cards only. No real charges.' +
@@ -579,6 +631,12 @@
 
     // Recover per-player references from the service, never from URL parameters or storage.
     function resumeOrder() {
+      if (billing()) {
+        const {pending, pending_pack:pack} = billing();
+        if (pending.checkout) return {id:pending.checkout, name:'Supporter membership', support:true};
+        if (pack.order) return {id:pack.order, name:'Aether pack', support:false};
+        return;
+      }
       if (!sandbox()) return;
       const pendingSupport = user.supporter?.pending;
       if (pendingSupport) return {id:pendingSupport.checkout, name:'Supporter purchase', support:true};
@@ -596,7 +654,7 @@
       clearTimeout(poll);
       busy = true;
       try {
-        const result = await signed(order.support ? 'supporter_order' : 'sandbox_order',
+        const result = await signed(billing() ? 'payment_order' : order.support ? 'supporter_order' : 'sandbox_order',
           {...order.pack, order:order.id});
         if (result.order !== order.id) throw Error('Unable to confirm this order.');
         if (result.state === 'new') {
@@ -629,7 +687,7 @@
       }
     }
     $('#place-order').onclick = async () => {
-      if (!selected || busy || order || !sandbox()) return;
+      if (!selected || busy || order || !(sandbox() || billing())) return;
       const choice = selected;
       selected = null;
       busy = true;
@@ -638,11 +696,12 @@
       if (popup) popup.opener = null;
       render();
       status.classList.remove('received');
-      message(status, 'Creating your test order…');
+      message(status, live() ? 'Preparing checkout…' : 'Creating your test order…');
       try {
-        const result = await signed(choice.support ? 'supporter_checkout' : 'sandbox_checkout', choice.body);
+        const result = billing() ? await signed('checkout', {...choice.body,mode:billing().mode}) :
+          await signed(choice.support ? 'supporter_checkout' : 'sandbox_checkout', choice.body);
         const url = new URL(result.url);
-        if (url.origin !== 'https://sandbox-secure.xsolla.com' || url.pathname !== '/paystation4/' ||
+        if (url.origin !== (live() ? 'https://secure.xsolla.com' : 'https://sandbox-secure.xsolla.com') || url.username || url.password || url.pathname !== '/paystation4/' ||
             !url.searchParams.get('token') || !result.order) throw Error('Invalid checkout response.');
         checkoutURL = url.href;
         order = {id:result.order, support:choice.support, pack:choice.support ? {} : choice.body, name:choice.name};

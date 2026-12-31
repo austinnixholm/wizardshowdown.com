@@ -248,3 +248,8 @@ dialog .actions{justify-content:end;margin-top:24px}
  .pack img{width:90px;height:90px}
  .plan-options .bonus{font-size:16px}
 }
+
+#membership-view{margin:20px 0 32px;border-color:#927340}
+#membership-view h2{color:var(--gold)}
+#membership-view .actions{flex-wrap:wrap}
+#membership-view .actions:empty{display:none}

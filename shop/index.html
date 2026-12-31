@@ -23,8 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/site/Jersey10.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/site/home.css?v=416b12faf6">
-<link rel="stylesheet" href="/site/portal.css?v=10730ae255">
-<script src="/site/portal.js?v=ffd4255a13" defer></script>
+<link rel="stylesheet" href="/site/portal.css?v=1401fe0890">
+<script src="/site/portal.js?v=11efa527a2" defer></script>
 
 </head>
 <body>
@@ -67,9 +67,10 @@
       <p>Earn Renown through online wins and KOs. Some cosmetics will cost Renown only, some Aether only, and others will accept either currency. Anything that affects gameplay will always be available with either.</p>
       <div class="pack-grid" id="packs"></div>
     </section>
+    <section id="membership-view" class="frame" hidden></section>
     <section id="rank-view" hidden>
       <h2>Supporter ranks <span>Preview</span></h2>
-      <p>Aether pack purchases and subscription payments will add up over time. You’ll keep every badge and gift you unlock, even if you cancel.</p>
+      <p>Aether packs and subscription payments count toward lifetime ranks. Rank gifts are in preview. The membership badge lasts only while your subscription is active.</p>
       <p class="rank-note">Ranks won’t be sold separately or give you an edge in combat.</p>
       <ol class="rank-grid"><li style="--tint:#f7af7c"><span aria-hidden="true">I</span><img draggable="false" src="/site/badge_supporter.webp" width="96" height="96" alt=""><h3>Bronze</h3><strong>$20 in lifetime contributions</strong><p>Name color, Supporter shop access and an optional Discord role</p></li>
 <li style="--tint:#d2e7ff"><span aria-hidden="true">II</span><img draggable="false" src="/site/badge_silver.webp" width="96" height="96" alt=""><h3>Silver</h3><strong>$50 in lifetime contributions</strong><p>Profile border, saved outfits and a feathered hat pin</p></li>
@@ -80,7 +81,7 @@
 <li style="--tint:#ff9296"><span aria-hidden="true">VII</span><img draggable="false" src="/site/badge_archmage.png" width="96" height="96" alt=""><h3>Archmage</h3><strong>$5,000 in lifetime contributions</strong><p>Ruby crown, animated mantle, rune entrance and a phoenix familiar</p></li>
 <li style="--tint:#ffaa66"><span aria-hidden="true">VIII</span><img draggable="false" src="/site/badge_primordial.png" width="96" height="96" alt=""><h3>Primordial</h3><strong>$10,000 in lifetime contributions</strong><p>Volcanic armor, portal entrance, ember crown victory and an ancient celestial dragon familiar</p></li></ol>
       <details><summary>How will my support add up?</summary>
-        <p>A $19.99 pack would count as $20 toward Bronze. We’ll round payments ending in .99 up one cent for rank progress only. Other amounts count exactly. This won’t change your bill or how much Aether you receive.</p>
+        <p>A $4.99 payment counts as $5 toward Bronze. We’ll round payments ending in .99 up one cent for rank progress only. Other amounts count exactly. This won’t change your bill or how much Aether you receive.</p>
         <p>Only payments count. Spending Aether and collecting bonus currency won’t add to your total. Reaching a rank won’t grant extra Aether.</p>
       </details>
       <details><summary>What can I show on my profile?</summary>
@@ -116,7 +117,7 @@
     <div class="eyebrow">Sandbox checkout</div>
     <h2 id="review-title">Review purchase</h2>
     <p id="review-player"></p><p id="review-price"></p><p id="review-terms"></p>
-    <p>Test cards only. Xsolla opens in a new tab. Return here after payment to check your order.</p>
+    <p><span id="test-only">Test cards only. </span>Xsolla opens in a new tab. Return here after payment to check your order.</p>
     <a draggable="false" href="/about/transparency/">Development &amp; Transparency</a>
     <div class="actions"><button class="quiet" id="cancel-order" autofocus>Cancel</button><button class="primary" id="place-order">Continue to Xsolla</button></div>
   </dialog>
