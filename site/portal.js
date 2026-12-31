@@ -167,7 +167,7 @@
       node('li', catalog.items[id] + (worn.includes(id) ? ' · Equipped' : ''), worn.includes(id) ? 'gift' : '')));
     const details = $('#member-details');
     details.replaceChildren();
-    if (supporter?.rank >= 0) {
+    if (preview && supporter?.rank >= 0) {
       const rank = supporter.ranks[supporter.rank];
       details.append(badge(rank), node('h2', rank.name + (supporter.rank ? ' Supporter' : '')));
       if (supporter.permanent_rank >= 0) {
@@ -184,7 +184,7 @@
           (supporter.next ? ' · Next credit ' + date(supporter.next) : '')));
       } else details.append(node('p', 'Your weekly Aether period has ended. Your badge is permanent.'));
     } else {
-      details.append(badge(catalog.ranks[0]), node('h2', 'Supporter plans'));
+      details.append(icon('badge_supporter.webp'), node('h2', 'Supporter ranks'));
       if (!preview) details.append(node('p', 'Payments are currently unavailable.'));
     }
     $('#record').replaceChildren(...[['online', 'All online'], ['pvp', 'Players only']].map(([key, title]) => {
@@ -214,7 +214,7 @@
     const next = new URLSearchParams(location.search).get('next');
     const {index, kind} = planSelection();
     const plans = new URLSearchParams({rank:catalog.ranks[index].name, plan:kind});
-    const destinations = new Map([['boards','/leaderboards/'], ['supporter','/shop/?' + plans + '#supporter'], ['aether','/shop/']]);
+    const destinations = new Map([['boards','/leaderboards/'], ['supporter',preview ? '/shop/?' + plans + '#supporter' : '/shop/#supporter'], ['aether','/shop/']]);
     const profile = requestedEmails || next === 'email' ? '/account/#email-preferences' : '/account/';
     location.replace(destinations.get(next) || profile);
   }
@@ -427,7 +427,8 @@
     const term = kind => ({permanent:' once', monthly:'/month', annual:'/year'})[kind];
     const label = kind => ({permanent:'Lifetime', monthly:'Monthly', annual:'Annual'})[kind];
     function signInLink() {
-      const query = supporter() ? {next:'supporter',rank:ranks()[rank].name,plan:period()} : {next:'aether'};
+      const query = supporter() ? {next:'supporter'} : {next:'aether'};
+      if (preview && supporter()) Object.assign(query, {rank:ranks()[rank].name, plan:period()});
       return '/sign-in/?' + new URLSearchParams(query);
     }
 
@@ -538,7 +539,9 @@
       if (!user) $('.sign').href = signInLink();
       select('shop', supporter() ? 'supporter' : 'aether');
       $('#pack-view').hidden = supporter();
-      $('#plan-view').hidden = !supporter();
+      // Legacy offer selection belongs only to the loopback checkout fixture.
+      $('#plan-view').hidden = !supporter() || !preview;
+      $('#rank-view').hidden = !supporter() || preview;
       const notice = $('#shop-status');
       if (offline) message(notice, 'Payments are currently unavailable. ' + offline, button('Retry', () => location.reload(), 'quiet'));
       else if (sandbox()) {
@@ -547,14 +550,15 @@
           (supporter() && !enabled ? ' These plans are preview only.' : ''));
       } else if (!user && preview) message(notice, 'Test shop · Sign in with a local test account. No real charges.');
       else message(notice, 'Payments are currently unavailable.');
-      if (supporter()) plans(); else packs();
+      if (!supporter()) packs();
+      else if (preview) plans();
     }
     for (const key of ['shop','type','period']) {
       document.querySelectorAll('[data-' + key + ']').forEach(tab => tab.onclick = () => {
         if (key === 'shop') history.pushState(null, '', tab.dataset.shop === 'supporter' ? '#supporter' : location.pathname);
         if (key === 'type') lifetime = tab.dataset.type === 'permanent';
         if (key === 'period') cycle = tab.dataset.period;
-        if (supporter()) updatePlanURL();
+        if (preview && supporter()) updatePlanURL();
         render();
       });
     }
