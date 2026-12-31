@@ -449,7 +449,7 @@
         months:tier.months, weekly:kind === 'permanent' ? tier.permanent_weekly : tier.weekly};
     }
     function purchase(choice, enabled, title, unavailable) {
-      if (!user && preview) return link('Sign in', signInLink(), 'quiet');
+      if (!user && !offline) return link('Sign in', signInLink(), 'quiet');
       const active = (sandbox() || billing()) && enabled && !busy && !order;
       const action = button(active ? title : unavailable || (order || busy ? 'Order pending' : 'Unavailable'), () => {
         selected = choice;
@@ -601,6 +601,9 @@
         message(notice, 'Sandbox · Test cards only. No real charges.' +
           (supporter() && !enabled ? ' These plans are preview only.' : ''));
       } else if (!user && preview) message(notice, 'Test shop · Sign in with a local test account. No real charges.');
+      else if (!user) message(notice, supporter() ? 'Sign in to check membership options.' : 'Sign in to buy Aether.');
+      else if (user.unlimited_aether) message(notice, 'This account has unlimited Aether. Purchases are disabled.');
+      else if (supporter() && live()) message(notice, 'Supporter subscriptions are currently unavailable.');
       else message(notice, 'Payments are currently unavailable.');
       if (!supporter()) packs();
       else if (preview) plans();
