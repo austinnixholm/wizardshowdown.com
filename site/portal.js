@@ -1,6 +1,11 @@
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);
+  let discordReturn;
+  if ($('.account') && location.hash.startsWith('#discord-roles?')) {
+    discordReturn = new URLSearchParams(location.hash.slice('#discord-roles?'.length));
+    history.replaceState(null, '', '/account/#discord-roles');
+  }
   const preview = location.origin === 'http://127.0.0.1:8051';
   const api = {
     'https://wizardshowdown.com': 'https://ws.wizardshowdown.com',
@@ -142,6 +147,46 @@
     toggle.onclick = () => update(!enabled && !pending);
     resend.onclick = () => update(true);
   }
+  let linking = false;
+  function discordPanel() {
+    const panel = $('#discord-roles');
+    if (!panel) return;
+    panel.hidden = !user.discord;
+    if (panel.hidden) return;
+    const {state, suffix} = user.discord;
+    const linked = state === 'linked', removing = state === 'removing';
+    const toggle = $('#discord-toggle');
+    $('#discord-status').textContent = removing ? 'Removing roles… Check back in a moment.' :
+      linked ? 'Linked to Discord ID ending in ' + suffix + '. Role changes may take a few minutes.' :
+      'Optional · Join the server and link your account to display your roles.';
+    toggle.textContent = linked ? 'Disconnect Discord' : removing ? 'Check status' : 'Link Discord';
+    toggle.disabled = false;
+    toggle.onclick = async () => {
+      if (linking) return;
+      if (linked && !confirm('Remove your Wizard Showdown supporter roles from Discord? Your subscription and in-game rewards won’t change.')) return;
+      toggle.disabled = linking = true;
+      preferenceVersion++;
+      message($('#discord-error'), '');
+      try {
+        if (removing) user.discord = (await signed('me')).discord;
+        else if (linked) user.discord = await signed('discord_link', {action:'unlink'});
+        else {
+          const {url} = await signed('discord_link', {action:'start', consent:true});
+          const target = new URL(url);
+          if (target.origin !== 'https://discord.com' || target.pathname !== '/oauth2/authorize') {
+            throw Error('Couldn’t open Discord. Try again.');
+          }
+          location.assign(target.href);
+        }
+      } catch (error) {
+        if (error.status === 401) return location.reload();
+        message($('#discord-error'), error.message);
+      } finally {
+        linking = false;
+        discordPanel();
+      }
+    };
+  }
   function showProfile() {
     $('.loading').hidden = true;
     $('#profile').hidden = false;
@@ -149,6 +194,7 @@
     $('#wizard').textContent = profile.username;
     $('#account-level').textContent = user.xp ? ' · Level ' + user.xp.level : '';
     emailPreferences();
+    discordPanel();
     wallet();
     const school = profile.spellbook, book = catalog.books[school];
     $('#school-icon').src = '/site/' + school + '.png';
@@ -739,7 +785,18 @@
     showName();
     if ($('.account')) {
       if (!user) return location.replace('/sign-in/' + (location.hash === '#email-preferences' ? '?next=email' : location.search));
+      if (discordReturn && user.discord) {
+        const code = discordReturn.get('code'), state = discordReturn.get('state');
+        discordReturn = null;
+        try {
+          if (!code || !state) throw Error('Link canceled. You can try again anytime.');
+          user.discord = await signed('discord_link', {action:'finish', code, state});
+        } catch (error) {
+          message($('#discord-error'), error.message);
+        }
+      }
       showProfile();
+      if (location.hash === '#discord-roles') $('#discord-roles')?.scrollIntoView();
       if (location.hash === '#email-preferences') $('#email-preferences')?.scrollIntoView();
     }
     if ($('.access')) access();
@@ -748,7 +805,7 @@
     // Refresh stale account pages after sign-out or a switch in a different tab.
     window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
     window.addEventListener('focus', async () => {
-      if (document.hidden || $('#submit-access')?.disabled || savingPreference) return;
+      if (document.hidden || $('#submit-access')?.disabled || savingPreference || linking) return;
       const version = preferenceVersion;
       try {
         const latest = await current();
