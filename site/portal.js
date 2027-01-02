@@ -190,20 +190,6 @@
   function showProfile() {
     $('.loading').hidden = true;
     $('#profile').hidden = false;
-    const code=$('#launcher-code'), value=$('#launcher-value');
-    if (code) {
-      if (location.hash==='#launcher') $('#launcher').open=true;
-      code.onclick=async()=>{
-        code.disabled=true;
-        try {
-          const result=await signed('launcher_code');
-          value.textContent=result.code.match(/.{4}/g).join(' ');
-          setTimeout(()=>{if(value.textContent.replaceAll(' ','')===result.code)value.textContent='Expired';},120000);
-        } catch(e) {value.textContent=e.message;}
-        finally {code.disabled=false;}
-      };
-      window.addEventListener('pagehide',()=>{value.textContent='';},{once:true});
-    }
     const staff = $('#staff-link');
     if (staff) {
       staff.hidden = !user.staff_role;
@@ -712,9 +698,54 @@
       if (item) return {id:user.pending_pack.order, name:number(item.aether) + ' Aether',
         pack:{sku:item.sku, cents:item.usd_cents, total:item.aether}, support:false};
     }
+    // Correlate the return with this tab only. The popup loses its opener
+    // before visiting Xsolla. No token, player or order data enters this channel.
+    function checkoutWindow() {
+      const tab = window.open('about:blank', '_blank');
+      if (!tab) return null;
+      tab.opener = null;
+      try {
+        const id = crypto.randomUUID();
+        tab.sessionStorage.setItem('wsd-checkout-window', id);
+        const channel = new BroadcastChannel('wsd-checkout-' + id);
+        const expire = setTimeout(() => channel.close(), 30 * 60 * 1000);
+        channel.onmessage = ({data}) => {
+          if (data === 'return') {
+            channel.postMessage('found');
+          } else if (data === 'closing') {
+            clearTimeout(expire);
+            channel.close();
+            // The browser game opens a separate shop window. Retire just
+            // that intermediate window if the original match still exists.
+            try {
+              const game = window.opener;
+              if (game && !game.closed && game.location.origin === location.origin &&
+                  game.location.pathname === '/play/' && location.pathname === '/shop/') {
+                game.focus();
+                window.close();
+                return;
+              }
+            } catch { /* The original tab navigated away. */ }
+            window.focus();
+            check();
+          }
+        };
+      } catch { /* Private browsing can restrict storage. Keep checkout usable. */ }
+      return tab;
+    }
     function pending(text) {
       const controls = [button('Check order', () => { checks = 0; check(); }, 'quiet')];
-      if (checkoutURL) controls.push(Object.assign(link('Open Xsolla', checkoutURL), {target:'_blank', rel:'noopener noreferrer'}));
+      if (checkoutURL) {
+        const retry = Object.assign(link('Open Xsolla', checkoutURL), {target:'_blank', rel:'noopener noreferrer'});
+        retry.onclick = event => {
+          const tab = checkoutWindow();
+          if (tab) {
+            event.preventDefault();
+            tab.location.replace(checkoutURL);
+          }
+        };
+        controls.push(retry);
+      }
       message(status, text, ...controls);
     }
     async function check() {
@@ -760,8 +791,7 @@
       selected = null;
       busy = true;
       review.close();
-      const popup = window.open('about:blank', '_blank');
-      if (popup) popup.opener = null;
+      const popup = checkoutWindow();
       render();
       status.classList.remove('received');
       message(status, live() ? 'Preparing checkout…' : 'Creating your test order…');
