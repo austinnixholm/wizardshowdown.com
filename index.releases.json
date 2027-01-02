@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.8.2",
+    "title": "Item Shop",
+    "notes": [
+      "Cosmetics now cost 600 to 1,500 Renown. Boots start at 600, hats cost 900, and robes and staves cost 1,500.",
+      "Aether prices and match rewards are unchanged. You keep your balances and everything in your wardrobe."
+    ]
+  },
+  {
     "version": "0.8.1",
     "title": "Quick Play",
     "notes": [

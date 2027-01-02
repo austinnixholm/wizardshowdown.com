@@ -77,3 +77,8 @@ details .scroll{padding:0 20px 12px}
 #moderate #feedback{color:var(--gold)}
 @media(max-width:930px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr}.card,.kpis button{padding:16px}nav{gap:10px}}
 @media(max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}h1{font-size:42px}header a,header span{font-size:12px}nav{gap:4px 12px}nav button{font-size:14px;padding:7px 0}.chart{gap:1px}#filters>*{width:100%}.card{padding:14px}#moderate input{width:100%}details .scroll{padding:0}.kpis button:last-child{grid-column:span 2}summary b{display:block}}
+
+.launcher-policy{max-width:680px;padding:26px;background:var(--card);border:1px solid var(--border);border-radius:12px;display:grid;gap:15px;line-height:1.5}
+.launcher-policy small{font-weight:650;letter-spacing:.13em;color:var(--aqua)}
+.launcher-policy h2{font:40px/1 Jersey;color:var(--gold)}
+.launcher-policy .row{margin-top:6px}

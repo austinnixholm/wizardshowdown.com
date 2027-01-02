@@ -200,12 +200,45 @@
     row.append(input,button('Find',()=>action()));c.append(row,feedback,detail);
     content.replaceChildren(c);if(initial)action();
   }
+  async function launcherSettings(id) {
+    try {
+      const data=await request('staff',{action:'get_launcher'});
+      if (id!==serial) return;
+      const card=box('panel launcher-policy');
+      const minimum=data.minimum;
+      card.append(el('small','DESKTOP LAUNCHER'),el('h2','Version '+data.version),
+        el('p',minimum?'Players need version '+minimum+' or newer to start a game.':'Optional update. Players can choose Later and keep playing.'),
+        el('p','A critical update blocks new Live and Preview launches until players update. Games in progress can finish. This control works with launchers 0.1.9 and newer.','small'));
+      const actions=box('row');
+      function choice(required) {
+        const label=required?'Require '+data.version:'Make updates optional';
+        const msg=required?'Require launcher '+data.version+' before players can start Live or Preview?':'Remove the minimum launcher version for all players?';
+        return button(label,async()=>{
+          if(id!==serial || !window.confirm(msg)) return;
+          for (const b of actions.children) b.disabled=true;
+          try {
+            await request('staff',{action:'set_launcher',required,version:data.version,revision:data.revision});
+            if(id===serial) await load();
+          } catch (e) {
+            if(id===serial) notice(e.message+' Refresh to check the current setting.');
+          }
+        });
+      }
+      if(minimum!==data.version) actions.append(choice(true));
+      if(minimum) actions.append(choice(false));
+      card.append(actions);content.append(card);
+    } catch(e) {if(id===serial) notice(e.message);}
+  }
   async function load(initial='') {
     const id=++serial;clearTimeout(timer);notice();content.replaceChildren();
-    const limited=tab==='moderation', overviewMode=tab==='overview';
+    const limited=tab==='moderation'||tab==='launcher', overviewMode=tab==='overview';
     $('#range').hidden=limited;$('#filters').hidden=limited||overviewMode;
     $('#sort').hidden=tab!=='players';
     $('#note').textContent=limited?'All moderation actions are recorded.':'Times in UTC · Today is partial · Website metrics reflect opt-in traffic only.';
+    if (tab==='launcher') {
+      $('#note').textContent='Only founders can change launcher requirements. Changes are recorded.';
+      return launcherSettings(id);
+    }
     if (limited) return moderation(initial);
     try {
       notice('Loading…');
@@ -228,6 +261,7 @@
       $('#role').textContent=role;$('#title').textContent=role==='moderator'?'Moderation':'Studio dashboard';
       const sections=role==='moderator'?{}:{overview:'Overview',visits:'Visits',downloads:'Downloads',players:'Players'};
       sections.moderation='Moderation';
+      if(role==='founder') sections.launcher='Launcher';
       $('nav').replaceChildren();
       for(const [key,title] of Object.entries(sections)){
         const b=button(title,()=>navigate(key));b.dataset.id=key;$('nav').append(b);
