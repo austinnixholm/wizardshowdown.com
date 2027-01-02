@@ -49,7 +49,8 @@ b{color:var(--gold);font:normal .72em serif;vertical-align:middle;padding:0 .3em
 .down span{border-right:4px solid var(--gold);border-bottom:4px solid var(--gold);width:14px;height:14px;transform:translate(-2px,-2px)}
 .down:hover{background:#5b3258}
 .section{display:grid;grid-template-columns:4fr 5fr;gap:7%;padding:clamp(76px,7vw,120px) 0}
-.guide{align-items:center}
+.guide{align-items:start;grid-template-rows:auto 1fr;row-gap:0}
+.guide .gallery{grid-column:2;grid-row:1 / span 2}
 .eyebrow{font:23px/1.1 var(--pixel);text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:14px}
 .section p,li{color:#dbd7ee;margin-top:1em}
 details{margin-top:1.25em;border-block:1px solid #594669;padding:.68em 0}
@@ -185,6 +186,7 @@ footer a{font:24px/1 var(--pixel);min-height:44px}
  .call{top:10%}.play span{font-size:30px}.hint{margin-top:14px}
  .section{display:flex;flex-direction:column;gap:36px;align-items:stretch;max-width:650px}
  .section.updates{padding-block:48px;gap:24px}
+ .guide>details{margin-top:0}
  .gallery{margin-inline:6px}.shelf button{font-size:24px}.shelf img{width:74px}
 }
 @media(max-width:700px){

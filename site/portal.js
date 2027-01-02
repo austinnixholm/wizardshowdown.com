@@ -190,6 +190,20 @@
   function showProfile() {
     $('.loading').hidden = true;
     $('#profile').hidden = false;
+    const code=$('#launcher-code'), value=$('#launcher-value');
+    if (code) {
+      if (location.hash==='#launcher') $('#launcher').open=true;
+      code.onclick=async()=>{
+        code.disabled=true;
+        try {
+          const result=await signed('launcher_code');
+          value.textContent=result.code.match(/.{4}/g).join(' ');
+          setTimeout(()=>{if(value.textContent.replaceAll(' ','')===result.code)value.textContent='Expired';},120000);
+        } catch(e) {value.textContent=e.message;}
+        finally {code.disabled=false;}
+      };
+      window.addEventListener('pagehide',()=>{value.textContent='';},{once:true});
+    }
     const staff = $('#staff-link');
     if (staff) {
       staff.hidden = !user.staff_role;

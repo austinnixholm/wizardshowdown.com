@@ -120,6 +120,18 @@
       button('View visits →',()=>navigate('visits')));
     third.append(downloads,about); content.replaceChildren(kpis,first,second,third);
   }
+  function previewAccess(row) {
+    const allow=!row.preview, text=allow?'Grant preview':'Revoke preview';
+    const control=button(text,async()=>{
+      if(!confirm(text+' for '+row.name+'?'))return;
+      control.disabled=true;
+      try {
+        await request('preview_access',{target:row.target,username:row.name,allow});
+        if(tab==='players')await load();
+      } catch(e){notice(e.message);control.disabled=false;}
+    });
+    return control;
+  }
   function list(data) {
     const players=tab==='players', clicks=tab==='downloads';
     const wrap=panel(players?number(data.total)+(data.total===1?' player':' players'):clicks?'Download activity':'Visit history',
@@ -127,8 +139,8 @@
       'Expand a visit for its page history. Only visitors who shared their wizard name are identified.');
     const events=r=>[['windows','Windows'],['mac','macOS'],['linux','Linux'],['plays','Play']]
       .filter(([k])=>r[k]).map(([k,label])=>label+' × '+r[k]).join(' · ');
-    if (players) wrap.append(table(['Wizard','Level','Games','Wins','Registered','Last login','Downloads',''],
-      data.rows.map(r=>[wizard(r),r.level,r.games,r.wins,date(r.registered),date(r.last_login),number(r.downloads),
+    if (players) wrap.append(table(['Wizard','Level','Games','Wins','Registered','Last login','Downloads','Playtest',''],
+      data.rows.map(r=>[wizard(r),r.level,r.games,r.wins,date(r.registered),date(r.last_login),number(r.downloads),previewAccess(r),
         r.role==='founder'||r.role==='analyst'?'':button('Manage',()=>navigate('moderation',r.name))])));
     else {
       if (!data.rows.length) wrap.append(el('p','No visits match these filters.','small'));

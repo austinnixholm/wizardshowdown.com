@@ -22,10 +22,10 @@
 <meta property="og:image:alt" content="Two wizards on floating platforms above the Observatory">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/site/Jersey10.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/site/home.css?v=36794d4b45">
+<link rel="stylesheet" href="/site/home.css?v=0c6e424d8d">
 <link rel="stylesheet" href="/site/portal.css?v=90a13b449e">
 <script src="/site/analytics.js?v=51acf6c636" defer></script>
-<script src="/site/portal.js?v=027082bc2a" defer></script>
+<script src="/site/portal.js?v=2bd0bd21e7" defer></script>
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -55,6 +55,12 @@
       <div class="title-line"><div><div class="eyebrow">My profile<span id="account-level"></span></div><h1 id="wizard"></h1></div>
         <div class="actions"><a draggable="false" class="primary" href="/play/">Play now</a><a draggable="false" href="/admin/" id="staff-link" class="quiet" hidden>Dashboard</a><button id="sign-out" class="quiet">Sign out</button></div>
       </div>
+      <details class="frame" id="launcher">
+        <summary>Sign in to the desktop launcher</summary>
+        <p>Enter this one-time code only in your Wizard Showdown launcher. It expires in two minutes. Never share it.</p>
+        <button class="quiet" id="launcher-code">Get sign-in code</button>
+        <strong role="status" id="launcher-value"></strong>
+      </details>
       <div class="profile-grid">
         <section class="frame book-panel"><img id="school-icon" draggable="false" alt="" width="130" height="130"><h2 id="school"></h2>
           <div id="spells" class="abilities"></div>
