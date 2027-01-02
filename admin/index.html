@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ws.wizardshowdown.com http://127.0.0.1:8787 http://localhost:8787; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Studio dashboard | Wizard Showdown</title>
+<link rel="stylesheet" href="/site/admin.css?v=0b64eb22e7">
+<script defer src="/site/admin.js?v=42d5e3953f"></script>
+</head>
+<body>
+<header><div class="shell bar"><a href="/" draggable="false"><img src="/site/wordmark.png" alt="Wizard Showdown" draggable="false"></a><span id="role"></span><a href="/account/" draggable="false">My profile ↗</a></div></header>
+<main class="shell">
+<p role="status" id="notice">Checking access…</p>
+<div id="app" hidden>
+<div class="bar"><h1 id="title">Studio dashboard</h1>
+<div id="range"><select aria-label="Date range" id="days"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+<button id="refresh">↻ Refresh</button></div></div>
+<nav aria-label="Dashboard"></nav>
+<div id="filters" hidden><input type="search" aria-label="Search wizard names" placeholder="Search wizard names" maxlength="32">
+<select id="sort" aria-label="Player order"><option value="new">Recently registered</option><option value="recent">Last sign-in</option><option value="name">Wizard name</option><option value="moderators">Moderators first</option></select>
+</div>
+<div id="content"></div>
+<p class="small" id="note"></p>
+</div>
+</main>
+</body></html>

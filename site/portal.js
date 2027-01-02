@@ -163,7 +163,7 @@
     toggle.disabled = false;
     toggle.onclick = async () => {
       if (linking) return;
-      if (linked && !confirm('Remove your Wizard Showdown supporter roles from Discord? Your subscription and in-game rewards won’t change.')) return;
+      if (linked && !confirm('Remove your synced Wizard Showdown roles from Discord? Your subscription and in-game rewards won’t change.')) return;
       toggle.disabled = linking = true;
       preferenceVersion++;
       message($('#discord-error'), '');
@@ -190,6 +190,11 @@
   function showProfile() {
     $('.loading').hidden = true;
     $('#profile').hidden = false;
+    const staff = $('#staff-link');
+    if (staff) {
+      staff.hidden = !user.staff_role;
+      staff.textContent = user.staff_role === 'moderator' ? 'Moderation' : 'Dashboard';
+    }
     const {profile, stats, supporter} = user;
     $('#wizard').textContent = profile.username;
     $('#account-level').textContent = user.xp ? ' · Level ' + user.xp.level : '';
@@ -782,6 +787,7 @@
     if (!api && !$('.portal')) return;
     const content = $('.account,.access,.shop') ? fetch('/site/catalog.json', {cache:'no-cache'}).then(res => res.json()) : null;
     [user, catalog] = await Promise.all([current().catch(error => { offline = error.message; return null; }), content]);
+    window.dispatchEvent(new CustomEvent("portal-ready", {detail:user?.generation || null}));
     showName();
     if ($('.account')) {
       if (!user) return location.replace('/sign-in/' + (location.hash === '#email-preferences' ? '?next=email' : location.search));

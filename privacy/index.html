@@ -22,9 +22,10 @@
 <meta property="og:image:alt" content="Two wizards on floating platforms above the Observatory">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/site/Jersey10.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/site/home.css?v=416b12faf6">
+<link rel="stylesheet" href="/site/home.css?v=36794d4b45">
 <link rel="stylesheet" href="/site/portal.css?v=90a13b449e">
-<script src="/site/portal.js?v=65777dead4" defer></script>
+<script src="/site/analytics.js?v=51acf6c636" defer></script>
+<script src="/site/portal.js?v=027082bc2a" defer></script>
 
 </head>
 <body>
@@ -51,6 +52,10 @@
 <p>We store your email address, public wizard name and a salted password hash to manage your account. Other players see your wizard name and appearance. Your sign-in email is private.</p>
 <p>When you create a new account on the website or in the game, we email you a six-digit code. It expires in 10 minutes. We record when you verify your address. You only need to do this once for your account.</p>
 <p>When you sign in, the website and browser game share a session cookie for up to 60 days. We keep a digest of the session token on the server. Signing out ends that session for both. The game also saves guest choices, cursor size and sensitivity settings on your device.</p>
+<p>We record your registration and most recent sign-in times. Authorized studio staff can view these alongside your wizard name, level, match totals and online status. Moderators can look up a wizard by name to issue temporary chat mutes. We record role changes and moderation actions.</p>
+<h2 id="analytics">Optional website analytics</h2>
+<p>If you allow analytics, we count the pages you visit, how long they stay visible, page load time, how far you scroll, broad referral sources and clicks on Play and desktop downloads. We save your choice on this device and group pages with a random tab identifier that expires after 30 minutes of inactivity. The analytics records exclude IP addresses, typed text, URL parameters and full referring addresses.</p>
+<p>Visits are anonymous unless you also choose to include your wizard name for the current sign-in. Only authorized studio staff can see these visits. We remove visits older than 90 days during collection. Choose Analytics settings in the footer to change your choice or stop sharing at any time. Declining has no effect on play or downloads.</p>
 <h2>Profiles and matches</h2>
 <p>We save your outfit, spell choices, keyboard and controller bindings, inventory, XP, spell mastery, balances, rewards and match records so you can return on another device. Leaderboards show your wizard name and results from qualifying online matches without bots. Other players can see your portrait on social notifications and an admin crown where applicable.</p>
 <h2>Friends and chat</h2>
@@ -61,7 +66,7 @@
 <h2>Purchases</h2>
 <p>When you start checkout, we send Xsolla a game account identifier and the selected offer. For Aether packs, we also send Xsolla your IP address to determine your country. Xsolla collects payment details. We store order and transaction identifiers, amounts, membership periods and refund records to deliver purchases and resolve issues. We don’t store card numbers.</p>
 <h2>Discord roles</h2>
-<p>If you link Discord, we store your Discord user ID with your game account. Bored Wizard uses it to show your highest lifetime rank and active Subscriber role to other members of the Wizard Showdown server. We don’t send your email, payment details or contribution total to Discord. You can disconnect in <a draggable="false" href="/account/#discord-roles">My profile</a>. We remove the link once the bot clears those roles or confirms you’ve left the server. Disconnecting leaves your subscription and game rewards unchanged.</p>
+<p>If you link Discord, we store your Discord user ID with your game account. Bored Wizard uses it to show your highest lifetime rank and active Subscriber role, plus a cosmetic Moderator role if you have that rank, to other members of the Wizard Showdown server. We don’t send your email, payment details or contribution total to Discord. You can disconnect in <a draggable="false" href="/account/#discord-roles">My profile</a>. We remove the link once the bot clears those roles or confirms you’ve left the server. Disconnecting leaves your subscription and game rewards unchanged.</p>
 <h2>Hosting and email</h2>
 <p>GitHub Pages hosts the website. The hosts and game servers may log IP addresses, request times and connection diagnostics to deliver the site, investigate errors and prevent abuse. We use Resend to deliver account emails, beta rewards, subscription confirmations and release news. Discord handles information you share when you follow an invite and use its service.</p>
 <p>Release emails are optional and off by default. The website may ask after signup or sign-in. If you decline, we remember your choice. You can always change it in <a draggable="false" href="/account/#email-preferences">Email preferences</a>. We only send release news with your permission. Website requests require confirmation through a separate email link. We record where and when you requested updates, your confirmation, release deliveries and any unsubscribe request.</p>
@@ -84,6 +89,7 @@
     <a draggable="false" href="/help/">Help &amp; Safety</a>
     <a draggable="false" href="/terms/">Terms</a>
     <a draggable="false" href="/privacy/">Privacy</a>
+    <button id="analytics-settings" hidden>Analytics settings</button>
   </div>
   <a draggable="false" href="https://discord.gg/SnPyfXmAWn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#discord"/></svg>Join our Discord</a>
 </footer>

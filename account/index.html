@@ -22,9 +22,10 @@
 <meta property="og:image:alt" content="Two wizards on floating platforms above the Observatory">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/site/Jersey10.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/site/home.css?v=416b12faf6">
+<link rel="stylesheet" href="/site/home.css?v=36794d4b45">
 <link rel="stylesheet" href="/site/portal.css?v=90a13b449e">
-<script src="/site/portal.js?v=65777dead4" defer></script>
+<script src="/site/analytics.js?v=51acf6c636" defer></script>
+<script src="/site/portal.js?v=027082bc2a" defer></script>
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -52,7 +53,7 @@
     <p class="loading" role="status">Checking your session…</p>
     <section id="profile" hidden>
       <div class="title-line"><div><div class="eyebrow">My profile<span id="account-level"></span></div><h1 id="wizard"></h1></div>
-        <div class="actions"><a draggable="false" class="primary" href="/play/">Play now</a><button id="sign-out" class="quiet">Sign out</button></div>
+        <div class="actions"><a draggable="false" class="primary" href="/play/">Play now</a><a draggable="false" href="/admin/" id="staff-link" class="quiet" hidden>Dashboard</a><button id="sign-out" class="quiet">Sign out</button></div>
       </div>
       <div class="profile-grid">
         <section class="frame book-panel"><img id="school-icon" draggable="false" alt="" width="130" height="130"><h2 id="school"></h2>
@@ -89,7 +90,7 @@
               <a draggable="false" class="text-link" href="https://discord.gg/SnPyfXmAWn" target="_blank" rel="noopener noreferrer">Join the server</a>
             </div>
             <p class="error" id="discord-error" role="alert" hidden></p>
-            <p class="hint-text">Linking lets Bored Wizard show your highest lifetime rank and active Subscriber role in the Wizard Showdown server. Your lifetime rank takes priority.</p>
+            <p class="hint-text">Linking lets Bored Wizard show your highest lifetime rank, active Subscriber role and any cosmetic Moderator role in the Wizard Showdown server.</p>
           </section>
         </div>
       </div>
@@ -113,6 +114,7 @@
     <a draggable="false" href="/help/">Help &amp; Safety</a>
     <a draggable="false" href="/terms/">Terms</a>
     <a draggable="false" href="/privacy/">Privacy</a>
+    <button id="analytics-settings" hidden>Analytics settings</button>
   </div>
   <a draggable="false" href="https://discord.gg/SnPyfXmAWn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#discord"/></svg>Join our Discord</a>
 </footer>
