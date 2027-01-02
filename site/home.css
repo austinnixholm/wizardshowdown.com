@@ -116,6 +116,8 @@ dd{text-align:right;margin:0;color:var(--gold)}
  .innate div+div{grid-column:2;margin:0;padding:0;border:0}
 }
 .updates{align-items:start;padding-block:clamp(44px,4.5vw,78px)}
+.archive-link{display:inline-block;margin-top:14px;font:24px/1.2 var(--pixel);color:var(--gold)}
+.archive-link:hover{text-decoration:underline;text-underline-offset:4px}
 .updates details{margin:0;padding:0}
 .updates details:not([open]){align-self:center;width:100%}
 .updates summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
